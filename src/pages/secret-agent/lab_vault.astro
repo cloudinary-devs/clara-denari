@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import SecretAgentLayout from '../../components/SecretAgentLayout.astro';
 import NotificationPanel from '../../components/NotificationPanel.astro';
+import SecretAgentLocalLab from '../../components/SecretAgentLocalLab.vue';
 
 const title = 'Lab: Search the Vault';
 const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/coffee";
@@ -33,6 +34,16 @@ const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/sam
       >
         🧪 Lab
       </button>
+    </div>
+
+    <div class="w-full mt-8">
+      <h3 class="text-xl font-bold text-primary mb-2 shadow-lg">
+        See the real Agent think
+      </h3>
+      <p class="text-foreground mb-4">
+        This runs an actual small language model, entirely in your browser, making its own decisions about which tools to call — no server, no API key, no cost. Watch it search the vault, check real C2PA credentials, and file its verdicts.
+      </p>
+      <SecretAgentLocalLab client:only="vue" />
     </div>
   </div>
 </Layout>

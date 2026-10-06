@@ -14,30 +14,31 @@ export interface Story {
 }
 
 export const stories: Story[] = [
+  
+  {
+    id: 'counterfeit-countdown',
+    fileNumber: '01',
+    title: 'Clara Denari and the Secret Agent: The Case of the Counterfeit Countdown',
+    caseTitle: 'The Counterfeit Countdown',
+    tagline: "Midnight is coming for Maison Vesper. But the launch of the new Crepusculaire watch, the most expensive in history, has gone horribly awry. Clara Denari is on the case to track down whoever is sabotaging the moment that might make or break the Maison's reputation. Can you help her find the clues and solve the case before time runs out?",
+    basePath: '/secret-agent',
+    entryUrl: '/secret-agent',
+    thumbnail: 'https://res.cloudinary.com/claradenari/image/upload/f_auto,q_auto/cd-watch',
+    storageKey: 'secret_agent_evidence',
+    totalClues: 4
+  },
   {
     id: 'mysterious-transformations',
-    fileNumber: '01',
+    fileNumber: '02',
     title: 'Clara Denari and the Mysterious Transformations',
     caseTitle: 'The Mysterious Transformations',
-    tagline: 'A stolen necklace, a city full of clues, and a crash course in Cloudinary image transformations.',
+    tagline: 'A stolen necklace, a wild chase through Boston to discover clues to its whereabouts, and a moment for Clara Denari to make her reputation as the one who can see through images and solve the case, with your help.',
     basePath: '/',
     entryUrl: '/mysterious-transformations',
     thumbnail: 'https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_auto/q_auto/v1759195611/clara-denari/cd_doorway',
     storageKey: 'inventory_item',
     totalClues: 5
   },
-  {
-    id: 'counterfeit-countdown',
-    fileNumber: '02',
-    title: 'Clara Denari and the Secret Agent: The Case of the Counterfeit Countdown',
-    caseTitle: 'The Counterfeit Countdown',
-    tagline: "Midnight is coming for Maison Vesper. Train the Secret Agent to trust the right evidence before the launch goes out.",
-    basePath: '/secret-agent',
-    entryUrl: '/secret-agent',
-    thumbnail: 'https://res.cloudinary.com/claradenari/image/upload/f_auto,q_auto/cd-watch',
-    storageKey: 'secret_agent_evidence',
-    totalClues: 4
-  }
 ];
 
 // Finds the story that owns a given pathname, matching the most specific

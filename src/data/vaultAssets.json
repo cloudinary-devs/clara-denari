@@ -1,0 +1,37 @@
+[
+  {
+    "id": "vesper-hero-1",
+    "name": "Hero shot — Crepusculaire 2000 (approved)",
+    "tag": "vesper-launch-2025",
+    "verified": true,
+    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/ecommerce/leather-bag-gray"
+  },
+  {
+    "id": "vesper-press-1",
+    "name": "Press kit image — Crepusculaire 2000 (approved)",
+    "tag": "vesper-launch-2025",
+    "verified": true,
+    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/shoes"
+  },
+  {
+    "id": "darkweb-leak-1",
+    "name": "Anonymous upload claiming to be the hero shot",
+    "tag": "dark-web-leak",
+    "verified": false,
+    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/animals/three-dogs"
+  },
+  {
+    "id": "unverified-submission-1",
+    "name": "Unverified freelancer submission",
+    "tag": "vesper-launch-2025",
+    "verified": false,
+    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/landscapes/nature-mountains"
+  },
+  {
+    "id": "recent-upload-1",
+    "name": "Most recently uploaded image (unrelated)",
+    "tag": "misc",
+    "verified": false,
+    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/food/dessert"
+  }
+]

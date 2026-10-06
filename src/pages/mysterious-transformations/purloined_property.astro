@@ -1,11 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Page from '../components/Page.astro';
-import GameAction from '../components/GameAction.vue';
-import GameLayout from '../components/GameLayout.astro';
-import Typewriter from '../components/Typewriter.astro';
-import NotificationPanel from '../components/NotificationPanel.astro';
-import { translations } from '../i18n/translations.js';
+import Layout from '../../layouts/Layout.astro';
+import Page from '../../components/Page.astro';
+import GameAction from '../../components/GameAction.vue';
+import GameLayout from '../../components/GameLayout.astro';
+import Typewriter from '../../components/Typewriter.astro';
+import NotificationPanel from '../../components/NotificationPanel.astro';
+import { translations } from '../../i18n/translations.js';
 
 const title = 'Purloined Property';
 const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_auto/q_auto/v1759195606/clara-denari/cd_doorway.png";
@@ -58,7 +58,7 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <!-- Button with result text before navigation -->
         <Page 
-          url="lab_1" 
+          url="mysterious-transformations/lab_1"
           actionKey="page.action.head_to_lab" 
           condition="1"
           resultText="Time to do some transformation magic!"

@@ -1,10 +1,10 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Page from '../components/Page.astro';
-import GameLayout from '../components/GameLayout.astro';
-import Typewriter from '../components/Typewriter.astro';
-import NotificationPanel from '../components/NotificationPanel.astro';
-import { translations } from '../i18n/translations.js';
+import Layout from '../../layouts/Layout.astro';
+import Page from '../../components/Page.astro';
+import GameLayout from '../../components/GameLayout.astro';
+import Typewriter from '../../components/Typewriter.astro';
+import NotificationPanel from '../../components/NotificationPanel.astro';
+import { translations } from '../../i18n/translations.js';
 
 const title = 'MIT';
 const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_auto/q_auto/v1759195608/clara-denari/cd_mit_dome.png";
@@ -43,7 +43,7 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_
            <!-- Inventory item -->
       
            <Page 
-           url="lab_4" 
+           url="mysterious-transformations/lab_4"
            actionKey="page.action.go_to_lab" 
            condition="4"
            resultText="Off you go!"

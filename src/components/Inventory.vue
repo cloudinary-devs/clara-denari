@@ -66,8 +66,8 @@
 
 <script>
 import { ref, onMounted, computed } from 'vue';
-import { getItems, addItem } from '../utils/helpers.js';
-import itemsData from '../data/items.json';
+import { getItems, addItem } from '../utils/mysteriousTransformationHelpers.js';
+import itemsData from '../data/mysterious_transformation_items.json';
 import { useI18n } from '../i18n/useI18n';
 
 export default {

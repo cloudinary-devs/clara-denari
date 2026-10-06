@@ -1,14 +1,14 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Page from '../components/Page.astro';
-import GameAction from '../components/GameAction.vue';
-import GameLayout from '../components/GameLayout.astro';
-import Typewriter from '../components/Typewriter.astro';
-import NotificationPanel from '../components/NotificationPanel.astro';
-import { translations } from '../i18n/translations.js';
+import Layout from '../../layouts/Layout.astro';
+import Page from '../../components/Page.astro';
+import GameAction from '../../components/GameAction.vue';
+import GameLayout from '../../components/GameLayout.astro';
+import Typewriter from '../../components/Typewriter.astro';
+import NotificationPanel from '../../components/NotificationPanel.astro';
+import { translations } from '../../i18n/translations.js';
 
-const title = 'The Pastry Shop';
-const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_auto/q_auto/v1759195610/clara-denari/cd_cannoli.png";
+const title = 'T North End';
+const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_auto/q_auto/v1759195610/clara-denari/cd_twine.png";
 
 // Story text is now handled by translations
 ---
@@ -20,13 +20,13 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_
       
       <!-- Full width storyline -->
       <div class="w-full mb-6">
-        <h2 id="page-title" class="text-2xl font-bold text-primary mb-4 shadow-lg" data-page-key="pastry_shop">
-          The Pastry Shop
+        <h2 id="page-title" class="text-2xl font-bold text-primary mb-4 shadow-lg" data-page-key="north_end">
+          In the North End
         </h2>
         
         <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
           <Typewriter 
-            translationKey="story.pastry_shop"
+            translationKey="story.north_end"
             speed={30}
             delay={1000}
             class="block mb-4 text-foreground text-lg leading-relaxed"
@@ -46,22 +46,19 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_
         <GameAction 
           id="recycle" 
           actionType="text" 
-          textKey="gameaction.dunk_cannoli.text"
-          resultKey="gameaction.dunk_cannoli.result"
-          customText="Dunk the cannoli into a latte"
-          customResult="There's now ricotta cheese all over the place."
+          textKey="gameaction.toss_string.text"
+          resultKey="gameaction.toss_string.result"
+          customText="Toss the string in the trash"
+          customResult="Laudable, but you may have just thrown away a clue."
           client:load 
         />
-
-     
-
-        <GameAction id="3" actionType="item" client:load />
+        <GameAction id="2" actionType="item" client:load />
         
        
           <Page 
-            url="lab_3" 
+            url="mysterious-transformations/lab_2"
             actionKey="page.action.go_to_lab" 
-            condition="3"
+            condition="2"
             resultText="Off you go!"
           />
           
@@ -78,8 +75,8 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_
       if (titleElement) {
         const currentLang = localStorage.getItem('preferred-language') || 'en';
         const fallbackLang = currentLang === 'pt-br' ? 'en' : currentLang;
-        const translation = translations['page.pastry_shop'];
-        const text = translation[fallbackLang] || translation['en'] || 'The Pastry Shop';
+        const translation = translations['page.north_end'];
+        const text = translation[fallbackLang] || translation['en'] || 'In the North End';
         titleElement.textContent = text;
       }
     }

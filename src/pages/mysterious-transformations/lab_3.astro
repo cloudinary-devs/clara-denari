@@ -1,7 +1,7 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import GameLayout from '../components/GameLayout.astro';
-import NotificationPanel from '../components/NotificationPanel.astro';
+import Layout from '../../layouts/Layout.astro';
+import GameLayout from '../../components/GameLayout.astro';
+import NotificationPanel from '../../components/NotificationPanel.astro';
 
 const title = 'Lab 3';
 const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_auto/q_auto/v1759195612/clara-denari/lab_key.png";
@@ -47,7 +47,7 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_
 
 <script>
   // Import translations
-  import { translations } from '../i18n/translations.js';
+  import { translations } from '../../i18n/translations.js';
   
   // Check if lab is completed and show continue button
   document.addEventListener('DOMContentLoaded', () => {

@@ -1,11 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Page from '../components/Page.astro';
-import GameAction from '../components/GameAction.vue';
-import GameLayout from '../components/GameLayout.astro';
-import Typewriter from '../components/Typewriter.astro';
-import NotificationPanel from '../components/NotificationPanel.astro';
-import { translations } from '../i18n/translations.js';
+import Layout from '../../layouts/Layout.astro';
+import Page from '../../components/Page.astro';
+import GameAction from '../../components/GameAction.vue';
+import GameLayout from '../../components/GameLayout.astro';
+import Typewriter from '../../components/Typewriter.astro';
+import NotificationPanel from '../../components/NotificationPanel.astro';
+import { translations } from '../../i18n/translations.js';
 
 const title = 'Sticky Paper';
 const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_auto/q_auto/v1759195612/clara-denari/cd_paper.png";
@@ -53,7 +53,7 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_
           />
        
           <Page 
-            url="north_end" 
+            url="mysterious-transformations/north_end"
             actionKey="page.action.walk_to_north_end" 
             condition="1"
             resultText="Off you go!"

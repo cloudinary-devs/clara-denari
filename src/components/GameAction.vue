@@ -13,8 +13,8 @@
 
 <script>
 import { ref, computed, onMounted, watch } from 'vue';
-import { addItem } from '../utils/helpers.js';
-import itemsData from '../data/items.json';
+import { addItem } from '../utils/mysteriousTransformationHelpers.js';
+import itemsData from '../data/mysterious_transformation_items.json';
 import { translations } from '../i18n/translations.ts';
 
 export default {

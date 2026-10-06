@@ -464,6 +464,24 @@ export const translations: Translations = {
   },
 
   // Custom GameAction texts
+
+  //actions for secret agent story
+
+  'gameaction.look_around_shop.text': {
+    en: 'Look around the shop',
+    fr: 'Regardez autour de la boutique',
+    es: 'Mira alrededor de la tienda',
+    'pt-br': 'Olhe ao redor da loja'
+  },
+
+  'gameaction.look_around_shop.result': {
+    en: 'The watches in this shop are both beautiful and expensive. The Crepusculaire 2000 is encrusted with gems. You can\'t afford any of them.',
+    fr: 'Les montres de cette boutique sont à la fois belles et chères. La Crepusculaire 2000 est incrustée de pierres précieuses. Vous ne pouvez pas vous permettre aucune d\'entre elles.',
+    es: 'Los relojes en esta tienda son tanto hermosos como caros. El Crepusculaire 2000 está incrustado con gemas. No puedes permitirte ninguno de ellos.',
+    'pt-br': 'Os relógios nesta loja são tanto bonitos quanto caros. O Crepusculaire 2000 está incrustado com gemas. Você não pode pagar nenhum deles.'
+  },
+
+  // actions for transformations story
   'gameaction.ask_reward.text': {
     en: 'Ask about reward money',
     fr: 'Demander de l\'argent de récompense',

@@ -44,7 +44,7 @@
 <script>
 import { ref, onMounted } from 'vue';
 import { getEvidence } from '../utils/secretAgentHelpers.js';
-import evidenceData from '../data/secretAgentEvidence.json';
+import evidenceData from '../data/secret_agent_items.json';
 
 export default {
   name: 'EvidenceLedger',

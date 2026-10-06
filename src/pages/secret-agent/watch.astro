@@ -6,8 +6,8 @@ import Typewriter from '../../components/Typewriter.astro';
 import NotificationPanel from '../../components/NotificationPanel.astro';
 import EvidenceAction from '../../components/EvidenceAction.vue';
 
-const title = 'The Approved Launch Brief';
-const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/coffee";
+const title = 'The Ad Campaign';
+const backdrop = "https://res.cloudinary.com/claradenari/image/upload/v1791057856/cd-ad-campaign.png";
 ---
 
 <Layout title={title} backdrop={backdrop} fullScreenLayout={true}>
@@ -16,12 +16,16 @@ const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/sam
 
     <div class="w-full mb-6">
       <h2 class="text-responsive-xl md:text-responsive-2xl font-bold text-primary mb-4 shadow-lg">
-        The Approved Launch Brief
+        The Ad Campaign
       </h2>
 
       <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
         <Typewriter
-          text="Clara unlocks the safe holding the one document everyone agreed on before the sabotage began: the approved launch brief and its asset manifest. The watch's official name, its pricing, three cleared hero shots, and a list of every asset ID authorized for release.<br/><br/>'This is our ground truth,' she tells the Secret Agent. 'Nothing goes out tonight unless it traces back to this brief: not because it looks right, because it's on this list.'<br/><br/>It's a small thing to say out loud, but it's the whole case. The Agent can move at inhuman speed. It cannot decide, on its own, what counts as real."
+          text="Clara examines the Crepusculaire 2000, the most expensive watch ever designed. “A bit gaudy”, she thinks. 
+          Aloud she asks Monsieur Lenoir, “Show me the brief that needs to be published tonight, and show me what has happened.”
+          Monsieur Lenoir shows Clara the image of the watch and the assets of an advertising campaign that needs to be published in just a few hours. 
+          Then he shows a set of documents that have somehow been posted to the dark web: the same watch with a huge overlay stating that it is made of plastic.
+          <br/><br/>“This is a disaster,” Clara says. “But we will soon find out who is behind this. Fortunately, I have a new weapon: my secret agent.”"
           speed={18}
           delay={500}
           class="block mb-4 text-foreground text-responsive-base md:text-responsive-lg leading-relaxed"
@@ -40,7 +44,7 @@ const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/sam
         url="secret-agent/lab_vault"
         action="Brief the Secret Agent"
         condition="evidence_1"
-        resultText="The Agent has its instructions. Time to search the vault."
+        resultText="“Let's start from the beginning. Show me the original campaign assets.”"
       />
     </div>
   </div>

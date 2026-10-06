@@ -15,6 +15,7 @@
 	"license": "MIT",
 	"dependencies": {
 		"@astrojs/vue": "^7.0.3",
+		"@mlc-ai/web-llm": "^0.2.85",
 		"astro": "^7.3.3",
 		"c2pa": "^0.30.15",
 		"c2pa-wc": "^0.14.5",

@@ -1,7 +1,7 @@
 // Evidence-ledger helpers for the "Counterfeit Countdown" story.
 // Uses its own localStorage key so it can never collide with the
 // original story's `inventory_item` state.
-import evidenceData from '../data/secretAgentEvidence.json';
+import evidenceData from '../data/secret_agent_items.json';
 
 if (typeof window === 'undefined' && !global.localStorage) {
   global.localStorage = {

@@ -14,7 +14,7 @@
 <script>
 import { ref, computed } from 'vue';
 import { addEvidence } from '../utils/secretAgentHelpers.js';
-import evidenceData from '../data/secretAgentEvidence.json';
+import evidenceData from '../data/secret_agent_items.json';
 
 export default {
   name: 'EvidenceAction',

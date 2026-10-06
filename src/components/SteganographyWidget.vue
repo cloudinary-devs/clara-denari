@@ -184,7 +184,7 @@ const submitAnswer = () => {
 
 const continueToFinalPage = () => {
   // Navigate to the final page
-  window.location.href = '/the_well'
+  window.location.href = '/mysterious-transformations/the_well'
 }
 
 const closeWidget = () => {

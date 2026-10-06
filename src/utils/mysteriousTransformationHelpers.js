@@ -1,5 +1,5 @@
 // Helper functions for inventory management
-import itemsData from '../data/items.json';
+import itemsData from '../data/mysterious_transformation_items.json';
 
 // Mock localStorage for SSR
 if (typeof window === 'undefined') {
