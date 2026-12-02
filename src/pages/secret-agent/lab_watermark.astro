@@ -1,0 +1,85 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Page from '../../components/Page.astro';
+import SecretAgentLayout from '../../components/SecretAgentLayout.astro';
+import NotificationPanel from '../../components/NotificationPanel.astro';
+import ManualLink from '../../components/ManualLink.astro';
+import SecretAgentLocalLab from '../../components/SecretAgentLocalLab.vue';
+import VaultPane from '../../components/VaultPane.vue';
+
+const title = 'Lab 4: Watermark and Version an Image';
+// The official watch image; it is swapped for the watermarked version once the lab is solved.
+const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q_auto,w_800/v1794480527/crepusculaire-2000";
+---
+
+<Layout title={title} backdrop={backdrop} fullScreenLayout={true}>
+  <div class="prose max-w-none">
+    <SecretAgentLayout title={title} backdrop={backdrop} imageClass="lg:w-1/3 md:w-1/3" />
+
+    <div class="w-full mb-6">
+      <h2 class="text-2xl font-bold text-primary mb-4 shadow-lg" data-i18n="sa.lab_watermark.heading">
+        Lab 4: Watermark and version the image
+      </h2>
+
+      <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
+        <div class="text-foreground text-lg leading-relaxed" style="text-shadow: 0 0 3px rgba(0, 255, 0, 0.5);" data-i18n="sa.lab_watermark.intro">
+          The overlay on the official watch image has been removed and the cache cleared, but it seems that more is needed to mark the images as
+          official. You can add a watermark to assure the public that what they see is what they will get.<br/><br/>
+          Maison Vesper's watermark is already in the cloud. In the Lab, choose the right transformation to lay it
+          over the watch image, in the corner and pinned to a version. When it is right, the watch image on this page changes to the watermarked one.
+          The Agent will then check that it looks correct.
+        </div>
+      </div>
+    </div>
+
+    <NotificationPanel />
+
+
+    <div class="w-full flex flex-col sm:flex-row gap-4 justify-center">
+      <button
+        id="sandbox-btn"
+        class="bg-gradient-to-br from-secondary to-muted text-muted-foreground border-2 border-border px-6 py-3 text-lg rounded-lg hover:from-primary hover:to-brick-deep hover:text-primary-foreground transition-all duration-200 shadow-lg font-bold"
+        style="text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);"
+      >
+        🧪 Lab
+      </button>
+    </div>
+
+    <!-- Step 4 of every lab: the Agent verifies the work and files it in the vault -->
+    <div id="agent-panel" class="w-full mt-8">
+      <h3 data-i18n="sa.common.ask_agent" class="text-xl font-bold text-primary mb-3">Ask the Secret Agent</h3>
+      <SecretAgentLocalLab labKey="S3" client:only="vue" />
+    </div>
+
+  
+    <div class="w-full flex justify-center mt-6 mb-6">
+      <Page
+        url="secret-agent/lab_video"
+        actionKey="sa.lab_watermark.action"
+        resultKey="sa.lab_watermark.result"
+        action="On to the launch film"
+        condition="verified_S3"
+        resultText="The Agent has signed off. On to the next last of the launch."
+      />
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { getLabWork, isLabDone } from '../../utils/labProgress.js';
+
+  // Once Lab S3 is solved, the watch image becomes the watermarked version Clara built.
+  function showWatermarked() {
+    const work = getLabWork('Lab S3');
+    const img = document.getElementById('backdrop-image') as HTMLImageElement | null;
+    if (img && work?.url && img.src !== work.url) {
+      img.srcset = '';
+      img.src = work.url;
+    }
+  }
+
+  if (isLabDone('Lab S3')) showWatermarked();
+  window.addEventListener('labCompleted', (e) => {
+    if ((e as CustomEvent).detail?.labName === 'Lab S3') setTimeout(showWatermarked, 50);
+  });
+</script>

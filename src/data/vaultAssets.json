@@ -1,37 +1,63 @@
 [
-  {
-    "id": "vesper-hero-1",
-    "name": "Hero shot — Crepusculaire 2000 (approved)",
-    "tag": "vesper-launch-2025",
-    "verified": true,
-    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/ecommerce/leather-bag-gray"
+    {
+    "id": "altered-plastic-1",
+    "name": "Hero Image",
+    "code": "VSP-HERO-001",
+    "uploader": "unknown",
+    "authentic": false,
+    "imageUrl": "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q_auto/c_fill,g_auto,ar_1:1,w_900/co_red,l_text:Arial_125_bold:Made%20of%20Plastic/fl_layer_apply,g_center,a_-35/crepusculaire-2000"
   },
   {
-    "id": "vesper-press-1",
-    "name": "Press kit image — Crepusculaire 2000 (approved)",
-    "tag": "vesper-launch-2025",
-    "verified": true,
-    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/shoes"
+    "id": "vesper-key-1",
+    "name": "Crepusculaire 2000 Hero Image",
+    "code": "VSP-HERO-001",
+    "uploader": "studio@maisonvesper",
+    "authentic": true,
+    "imageUrl": "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q_auto/crepusculaire-2000",
+    "origin": "https://maisonvesper.com/press/vesper-hero-001.jpg"
   },
   {
-    "id": "darkweb-leak-1",
-    "name": "Anonymous upload claiming to be the hero shot",
-    "tag": "dark-web-leak",
-    "verified": false,
-    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/animals/three-dogs"
+    "id": "cd-campaign-2-stache",
+    "name": "Campaign Image",
+    "code": "VSP-CAMP-007",
+    "uploader": "unknown",
+    "authentic": false,
+    "imageUrl": "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q_auto/cd-campaign-2-stache"
   },
   {
-    "id": "unverified-submission-1",
-    "name": "Unverified freelancer submission",
-    "tag": "vesper-launch-2025",
-    "verified": false,
-    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/landscapes/nature-mountains"
+    "id": "vesper-campaign-1",
+    "name": "Campaign Image",
+    "code": "VSP-CAMP-001",
+    "uploader": "studio@maisonvesper",
+    "authentic": true,
+    "imageUrl": "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q_auto/cd-campaign-1",
+    "origin": "https://maisonvesper.com/press/vesper-campaign-001.jpg"
   },
   {
-    "id": "recent-upload-1",
-    "name": "Most recently uploaded image (unrelated)",
-    "tag": "misc",
-    "verified": false,
-    "imageUrl": "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/food/dessert"
+    "id": "vesper-campaign-2",
+    "name": "Campaign Image",
+    "code": "VSP-CAMP-002",
+    "uploader": "studio@maisonvesper",
+    "authentic": true,
+    "imageUrl": "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q_auto/cd-campaign-2",
+    "origin": "https://maisonvesper.com/press/vesper-campaign-002.jpg"
+  },
+  {
+    "id": "vesper-campaign-3",
+    "name": "Campaign Image",
+    "code": "VSP-CAMP-003",
+    "uploader": "studio@maisonvesper",
+    "authentic": true,
+    "imageUrl": "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q_auto/cd-campaign-3",
+    "origin": "https://maisonvesper.com/press/vesper-campaign-003.jpg"
+  },
+  {
+    "id": "cd-campaign-2-glasses",
+    "name": "Campaign Image",
+    "code": "VSP-CAMP-006",
+    "uploader": "unknown",
+    "authentic": false,
+    "imageUrl": "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q_auto/cd-campaign-2-glasses"
   }
+
 ]

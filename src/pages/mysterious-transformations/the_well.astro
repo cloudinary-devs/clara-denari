@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import GameLayout from '../../components/GameLayout.astro';
 import NotificationPanel from '../../components/NotificationPanel.astro';
+import HolopinBadge from '../../components/HolopinBadge.astro';
 import { translations } from '../../i18n/translations.js';
 
 const title = 'The Well';
@@ -54,6 +55,9 @@ const checkAllItemsCollected = () => {
                 You've successfully solved this Clara Denari mystery! Download your completion badge below by scanning the QR code. Don't forget to share on social media!
               </p>
               
+              <!-- Holopin badge, issued through our own endpoint when the case is solved -->
+              <HolopinBadge story="mysterious-transformations" />
+
               <!-- Badge Display and QR Code -->
               <div class="flex flex-col sm:flex-row gap-6 mb-6">
                 <!-- Badge Image -->
@@ -233,7 +237,9 @@ const checkAllItemsCollected = () => {
       successMessage.classList.remove('hidden');
       incompleteMessage.classList.add('hidden');
       
-      // Badge reward is now handled inline in the success message
+      // The case is solved: the Holopin badge block issues the badge and shows the claim link
+      document.body.dataset.gameCompleted = 'mysterious-transformations';
+      window.dispatchEvent(new CustomEvent('game-completed', { detail: { story: 'mysterious-transformations' } }));
     } else {
       // Items missing - show incomplete message
       successMessage.classList.add('hidden');

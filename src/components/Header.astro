@@ -177,8 +177,9 @@ const currentStory = getStoryForPath(Astro.url.pathname);
             // Update game title (only the original story has translated titles so far)
             const gameTitle = document.getElementById('game-title');
             if (gameTitle) {
-              gameTitle.textContent = currentStoryId === 'mysterious-transformations'
-                ? (translations['game.title'][lang] || translations['game.title']['en'])
+              const titleKey = currentStoryId === 'mysterious-transformations' ? 'game.title' : (currentStoryId === 'counterfeit-countdown' ? 'sa.game.title' : '');
+              gameTitle.textContent = titleKey
+                ? (translations[titleKey][lang] || translations[titleKey]['en'])
                 : currentStoryTitle;
             }
 
@@ -218,8 +219,9 @@ const currentStory = getStoryForPath(Astro.url.pathname);
               // Update game title (only the original story has translated titles so far)
               const gameTitle = document.getElementById('game-title');
               if (gameTitle) {
-                gameTitle.textContent = currentStoryId === 'mysterious-transformations'
-                  ? (translations['game.title'][savedLang] || translations['game.title']['en'])
+                const titleKey = currentStoryId === 'mysterious-transformations' ? 'game.title' : (currentStoryId === 'counterfeit-countdown' ? 'sa.game.title' : '');
+                gameTitle.textContent = titleKey
+                  ? (translations[titleKey][savedLang] || translations[titleKey]['en'])
                   : currentStoryTitle;
               }
             }

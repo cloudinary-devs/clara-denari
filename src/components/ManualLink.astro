@@ -1,0 +1,20 @@
+---
+export interface Props {
+  href: string;
+  topic: string;
+}
+const { href, topic } = Astro.props;
+---
+
+<div class="w-full flex justify-center my-4">
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex items-center gap-2 border-2 border-border rounded-lg px-5 py-3 text-foreground bg-black bg-opacity-50 hover:bg-opacity-70 transition-all duration-200 font-bold"
+  >
+    <span aria-hidden="true">📖</span>
+    <span>Clara consults the manual: {topic}</span>
+    <span class="sr-only">(opens in a new tab)</span>
+  </a>
+</div>

@@ -74,6 +74,11 @@ const { title, backdrop, fullScreenLayout = false, hideChrome = false } = Astro.
 </style>
 
 <script>
+  // Translates any element marked data-i18n when the language changes
+  import '../i18n/dom';
+</script>
+
+<script>
   // Keyboard navigation
   document.addEventListener('DOMContentLoaded', () => {
     const buttons = document.querySelectorAll('button');

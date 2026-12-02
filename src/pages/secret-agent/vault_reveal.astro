@@ -5,9 +5,10 @@ import SecretAgentLayout from '../../components/SecretAgentLayout.astro';
 import Typewriter from '../../components/Typewriter.astro';
 import NotificationPanel from '../../components/NotificationPanel.astro';
 import EvidenceAction from '../../components/EvidenceAction.vue';
+import GameAction from '../../components/GameAction.vue';
 
-const title = 'What the Vault Turned Up';
-const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/ecommerce/leather-bag-gray";
+const title = 'Securing the Assets';
+const backdrop = "https://res.cloudinary.com/claradenari/image/upload/v1795369233/clara-denari/cd-midnight-oil";
 ---
 
 <Layout title={title} backdrop={backdrop} fullScreenLayout={true}>
@@ -15,13 +16,16 @@ const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/sam
     <SecretAgentLayout title={title} backdrop={backdrop} />
 
     <div class="w-full mb-6">
-      <h2 class="text-responsive-xl md:text-responsive-2xl font-bold text-primary mb-4 shadow-lg">
-        What the Vault Turned Up
+      <h2 class="text-responsive-xl md:text-responsive-2xl font-bold text-primary mb-4 shadow-lg" data-i18n="sa.vault_reveal.heading">
+        {title}      
       </h2>
 
       <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
         <Typewriter
-          text="The Secret Agent returns instantly with one image matched exactly against the brief's asset ID and launch tag, the verified hero shot of the Vesper No. 1. Beside it sit a dozen near-identical fakes: some blurred, some re-lit, one with the price quietly changed. The Agent flagged all of them, correctly, as not on the approved list.<br/><br/>'It didn't guess which one looked most real,' Clara says. 'It just checked which one was allowed.' That's the difference between an agent and an accomplice."
+          translationKey="sa.vault_reveal.story"
+          text={`The Secret Agent was able to quickly identify images that are properly tagged.<br/><br/>"It didn't guess which one looked most real," Clara says. "It just checked which one was identified by us as official."<br/><br/>
+          Still, there's a problem. 
+          Two doctored images were uploaded to the account by a remote fetch: Maison Vesper's cloud had been willing to pull in an image from any website on the internet. "Open fetch is the door," Clara says. "We had better close it."`}
           speed={18}
           delay={500}
           class="block mb-4 text-foreground text-responsive-base md:text-responsive-lg leading-relaxed"
@@ -33,20 +37,27 @@ const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/sam
 
     <div class="w-full flex flex-col sm:flex-row gap-4 justify-center mb-6">
       <EvidenceAction id="2" client:load />
-      <EvidenceAction
-        actionType="text"
-        label="Quarantine the counterfeit hero shots"
-        resultText="The fakes are pulled out of the workflow entirely: tagged, logged, and cut off from every channel about to go live."
-        client:load
-      />
     </div>
 
     <div class="w-full flex justify-center">
+
+             <!-- Text-only action -->
+        <GameAction
+          id="coffee_break"
+          actionType="text"
+          textKey="gameaction.coffee_break.text"
+          resultKey="gameaction.coffee_break.result"
+          customText="Take a coffee break"
+          customResult="You don't have time, unfortunately, and Monsieur Lenoir would probably have a panic attack if you left right now. Better keep going."
+          client:load
+        /> 
       <Page
-        url="secret-agent/lab_social"
-        action="Prepare the Social Crop"
+        url="secret-agent/lab_close"
+        actionKey="sa.vault_reveal.action"
+        resultKey="sa.vault_reveal.result"
+        action="Lock the door"
         condition="evidence_2"
-        resultText="Verified image locked in. Time to shape it for social."
+        resultText="Clara opens the manual to the page on uploads."
       />
     </div>
   </div>

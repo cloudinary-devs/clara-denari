@@ -39,7 +39,7 @@ class I18nManager {
 
     const text = translation[this.currentLanguage];
     if (!text) {
-      console.warn(`Translation not found for key: ${key} in language: ${this.currentLanguage}`);
+      // Not translated into this language yet: fall back to English.
       return translation[defaultLanguage] || key;
     }
 

@@ -5,9 +5,10 @@ import SecretAgentLayout from '../../components/SecretAgentLayout.astro';
 import Typewriter from '../../components/Typewriter.astro';
 import NotificationPanel from '../../components/NotificationPanel.astro';
 import EvidenceAction from '../../components/EvidenceAction.vue';
+import GameAction from '../../components/GameAction.vue';
 
-const title = 'The Press Kit';
-const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/samples/shoes";
+const title = 'The Rogue Transformation';
+const backdrop = "https://res.cloudinary.com/claradenari/image/upload/v1795371624/clara-denari/cd-watch-case";
 ---
 
 <Layout title={title} backdrop={backdrop} fullScreenLayout={true}>
@@ -15,13 +16,15 @@ const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/sam
     <SecretAgentLayout title={title} backdrop={backdrop} />
 
     <div class="w-full mb-6">
-      <h2 class="text-responsive-xl md:text-responsive-2xl font-bold text-primary mb-4 shadow-lg">
-        The Press Kit
+      <h2 class="text-responsive-xl md:text-responsive-2xl font-bold text-primary mb-4 shadow-lg" data-i18n="sa.rogue.heading">
+        The Stranger's URL
       </h2>
 
       <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
         <Typewriter
-          text="With the verified image locked, the Secret Agent assembles the press kit: a high-resolution image bound to its Content Credentials, the digital paper trail proving which tools touched it, when, and by whom. Clara checks that trail line by line before a single reporter sees it.<br/><br/>'Every tool call is logged,' she says. 'The asset ID, the transformation, the timestamp. If a journalist ever asks how we know this photo is real, we can show our work.'"
+          translationKey="sa.rogue.story"
+          text={`Clara recalls that there were three unauthorized images in the Maison Vesper account. The two doctored images were cleared, but still there's a URL with an overlay created by an unauthorized transformation. Someone has altered an official image by just adding some parameters to the URL. This shouldn't be possible.<br/><br/>
+          "Our cloud builds any transformation anyone asks for," Clara says. "A stranger can put whatever they like on our images, so let's stop that right now."`}
           speed={18}
           delay={500}
           class="block mb-4 text-foreground text-responsive-base md:text-responsive-lg leading-relaxed"
@@ -31,16 +34,24 @@ const backdrop = "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto/sam
 
     <NotificationPanel />
 
-    <div class="w-full flex flex-col sm:flex-row gap-4 justify-center mb-6">
-      <EvidenceAction id="3" client:load />
-    </div>
-
-    <div class="w-full flex justify-center">
+    <div class="w-full flex flex-row flex-wrap items-center justify-center gap-4 mb-6">
+      <EvidenceAction id="4" client:load />
+      <GameAction
+        id="order_pizza"
+        actionType="text"
+        textKey="gameaction.order_pizza.text"
+        resultKey="gameaction.order_pizza.result"
+        customText="Order a pizza"
+        customResult="You feel a little hungry, so decide to order a pizza. Monsieur Lenoir prefers black truffles but settles for mushrooms."
+        client:load
+      />
       <Page
-        url="secret-agent/lab_press"
-        action="Attach Content Credentials"
-        condition="evidence_3"
-        resultText="Press kit assembled. Time to prove where it came from."
+        url="secret-agent/lab_url"
+        actionKey="sa.rogue.action"
+        resultKey="sa.rogue.result"
+        action="Secure the URLs"
+        condition="evidence_4"
+        resultText="Time to protect the URLs."
       />
     </div>
   </div>

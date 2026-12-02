@@ -1,0 +1,76 @@
+---
+// The Holopin badge at the end of an adventure. When the ending is reached the page sets
+// document.body.dataset.gameCompleted to the story id (and dispatches "game-completed"),
+// and this block asks our endpoint to issue the badge and shows the claim link.
+interface Props {
+  story: string;
+}
+const { story } = Astro.props;
+---
+
+<div class="holopin-badge mt-6" data-holopin-story={story} hidden>
+  <p class="text-primary font-bold mb-3" role="status" aria-live="polite" data-holopin-status></p>
+  <div class="flex flex-wrap gap-3">
+    <a
+      data-holopin-claim
+      hidden
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-block bg-black text-primary border-2 border-sage px-6 py-3 rounded-lg hover:bg-sage hover:text-black transition-colors duration-200 font-bold"
+      data-i18n="holopin.reward.claim">Claim Holopin</a>
+    <button
+      type="button"
+      data-holopin-retry
+      hidden
+      class="bg-black text-foreground border-2 border-border px-6 py-3 rounded-lg hover:bg-sage hover:text-black transition-colors duration-200 font-bold"
+      data-i18n="holopin.badge.retry">Try again</button>
+  </div>
+</div>
+
+<script>
+  import { issueHolopinBadge } from '../utils/holopin.js';
+  import { sa } from '../i18n/sa';
+
+  function setup(root: HTMLElement) {
+    const story = root.dataset.holopinStory || '';
+    const status = root.querySelector('[data-holopin-status]') as HTMLElement;
+    const claim = root.querySelector('[data-holopin-claim]') as HTMLAnchorElement;
+    const retry = root.querySelector('[data-holopin-retry]') as HTMLButtonElement;
+    let state: 'idle' | 'issuing' | 'ready' | 'error' = 'idle';
+
+    const render = () => {
+      const keys = { issuing: 'holopin.badge.issuing', ready: 'holopin.badge.ready', error: 'holopin.badge.error' } as const;
+      status.textContent = state === 'idle' ? '' : sa(keys[state]);
+      claim.hidden = state !== 'ready';
+      retry.hidden = state !== 'error';
+    };
+
+    const issue = async () => {
+      root.hidden = false;
+      state = 'issuing';
+      render();
+      try {
+        claim.href = await issueHolopinBadge(story);
+        state = 'ready';
+      } catch (e) {
+        console.error('Holopin badge:', e);
+        state = 'error';
+      }
+      render();
+    };
+
+    const start = () => {
+      if (state === 'idle') issue();
+    };
+
+    retry.addEventListener('click', issue);
+    window.addEventListener('game-completed', (e) => {
+      if ((e as CustomEvent).detail?.story === story) start();
+    });
+    window.addEventListener('language-changed', render);
+    // The page may have reached its ending before this script ran.
+    if (document.body.dataset.gameCompleted === story) start();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-holopin-story]').forEach(setup);
+</script>

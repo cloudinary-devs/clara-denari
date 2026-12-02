@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Page from '../../components/Page.astro';
+import SecretAgentLayout from '../../components/SecretAgentLayout.astro';
+import Typewriter from '../../components/Typewriter.astro';
+import NotificationPanel from '../../components/NotificationPanel.astro';
+import GameAction from '../../components/GameAction.vue';
+
+const title = 'Back in the Showroom';
+const backdrop = "https://res.cloudinary.com/claradenari/image/upload/f_auto,q_auto/clara-denari/cd-watch-case";
+---
+
+<Layout title={title} backdrop={backdrop} fullScreenLayout={true}>
+  <div class="prose max-w-none">
+    <SecretAgentLayout title={title} backdrop={backdrop} />
+
+    <div class="w-full mb-6">
+      <h2 class="text-responsive-xl md:text-responsive-2xl font-bold text-primary mb-4 shadow-lg" data-i18n="sa.showroom.heading">
+        {title}
+      </h2>
+
+      <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
+        <Typewriter
+          translationKey="sa.showroom.story"
+          text={`Back in the showroom, Clara hears Monsieur Lenoir's phone ringing off the hook. 
+          Even though the cached images of the doctored watches have been removed by a frantic Monsieur Lenoir, 
+          the CEO of Maison Vesper has already seen some of them.<br/><br/>
+          "Strict transformations and signed URLs mean nobody can make another awful overlay," Clara says. 
+          "But the images people have already seen are out there. We can't recall them, so let's mark what is ours."`}
+          speed={18}
+          delay={500}
+          class="block mb-4 text-foreground text-responsive-base md:text-responsive-lg leading-relaxed"
+        />
+      </div>
+    </div>
+
+    <NotificationPanel />
+
+    <div class="w-full flex justify-center">
+      <GameAction
+          id="answer_phone"
+          actionType="text"
+          textKey="gameaction.answer_phone.text"
+          resultKey="gameaction.answer_phone.result"
+          customText="Answer the phone"
+          customResult="It's the CEO, and she's not happy. You assure her that you're taking care of everything, and continue working."
+          client:load
+        /> 
+         
+      <Page
+        url="secret-agent/lab_watermark"
+        actionKey="sa.showroom.action"
+        resultKey="sa.showroom.result"
+        action="Mark what is ours"
+        condition="none"
+        resultText="Time to watermark the official images."
+      />
+    </div>
+  </div>
+</Layout>

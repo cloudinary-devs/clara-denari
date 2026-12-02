@@ -8,10 +8,11 @@ export interface Props {
   actionKey?: string;
   condition?: string;
   resultText?: string;
+  resultKey?: string;
   showResultOnly?: boolean;
 }
 
-const { url, instructions = "", action = "", actionKey = "", condition = "none", resultText = "", showResultOnly = false } = Astro.props;
+const { url, instructions = "", action = "", actionKey = "", condition = "none", resultText = "", resultKey = "", showResultOnly = false } = Astro.props;
 
 // Get localized action text
 function getLocalizedAction() {
@@ -42,6 +43,7 @@ const localizedAction = getLocalizedAction();
     data-url={url}
     data-condition={condition}
     data-result-text={resultText}
+    data-result-key={resultKey}
     data-show-result-only={showResultOnly}
     data-action-key={actionKey}
     id={`page-btn-${url || 'result'}`}
@@ -85,6 +87,12 @@ const localizedAction = getLocalizedAction();
           const evidenceItems = JSON.parse(localStorage.getItem('secret_agent_evidence') || '{}');
           shouldShow = evidenceItems[itemId] === true;
         }
+        // Check Secret Agent sign-off (the Agent has verified this lab's work)
+        else if (condition.startsWith('verified_')) {
+          const labKey = condition.replace('verified_', '');
+          const verified = JSON.parse(localStorage.getItem('secret_agent_verified') || '{}');
+          shouldShow = verified[labKey] === true;
+        }
         // Check item collection condition
         else if (!isNaN(Number(condition))) {
           const itemId = condition;
@@ -97,6 +105,29 @@ const localizedAction = getLocalizedAction();
           (button as HTMLElement).style.display = 'none';
         }
       }
+    });
+
+    // Listen for a lab being completed in the page (e.g. a lab with no Agent step)
+    window.addEventListener('labCompleted', () => {
+      const results = JSON.parse(localStorage.getItem('labResults') || '[]');
+      pageButtons.forEach(button => {
+        const condition = button.getAttribute('data-condition');
+        if (condition && condition.startsWith('lab_')) {
+          const labName = condition.replace('lab_', 'Lab ');
+          (button as HTMLElement).style.display = results.some((r) => r.lab === labName && r.correct === true) ? 'block' : 'none';
+        }
+      });
+    });
+
+    // Listen for the Secret Agent signing off a lab
+    window.addEventListener('agent_verified', () => {
+      const verified = JSON.parse(localStorage.getItem('secret_agent_verified') || '{}');
+      pageButtons.forEach(button => {
+        const condition = button.getAttribute('data-condition');
+        if (condition && condition.startsWith('verified_')) {
+          (button as HTMLElement).style.display = verified[condition.replace('verified_', '')] === true ? 'block' : 'none';
+        }
+      });
     });
 
     // Listen for inventory changes to update button visibility
@@ -139,7 +170,10 @@ const localizedAction = getLocalizedAction();
       button.addEventListener('click', () => {
         const url = button.getAttribute('data-url');
         const condition = button.getAttribute('data-condition');
-        const resultText = button.getAttribute('data-result-text');
+        const resultKey = button.getAttribute('data-result-key');
+        const lang = localStorage.getItem('preferred-language') || 'en';
+        const keyed = resultKey ? (translations[resultKey]?.[lang] || translations[resultKey]?.en) : '';
+        const resultText = keyed || button.getAttribute('data-result-text');
         const showResultOnly = button.getAttribute('data-show-result-only') === 'true';
         
         // If there's result text, show it in the notification panel

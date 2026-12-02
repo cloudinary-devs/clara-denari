@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "skills": {
+    "cloudinary-docs": {
+      "source": "cloudinary-devs/skills",
+      "commit": "c41e79f4b5e350fb994c541f6190538e838660b8",
+      "sourceType": "github",
+      "skillPath": "skills/platform/cloudinary-docs/SKILL.md",
+      "computedHash": "f5b0c82df2e918e78fe8ee6be252d623d9933f77e14c5ee86714135348a38737"
+    },
+    "cloudinary-transformations": {
+      "source": "cloudinary-devs/skills",
+      "commit": "c41e79f4b5e350fb994c541f6190538e838660b8",
+      "sourceType": "github",
+      "skillPath": "skills/platform/cloudinary-transformations/SKILL.md",
+      "computedHash": "a236035cae9e3e358061a7661fbbee1675555c5f5768239640be1fa5becb2546"
+    },
+    "cloudinary-upload": {
+      "source": "cloudinary-devs/skills",
+      "commit": "c41e79f4b5e350fb994c541f6190538e838660b8",
+      "sourceType": "github",
+      "skillPath": "skills/platform/cloudinary-upload/SKILL.md",
+      "computedHash": "496876fad0d15e36d439df98730544ebd8c3869cca41383a7c8424c5f75d479b"
+    },
+    "cloudinary-video": {
+      "source": "cloudinary-devs/skills",
+      "commit": "c41e79f4b5e350fb994c541f6190538e838660b8",
+      "sourceType": "github",
+      "skillPath": "skills/platform/cloudinary-video/SKILL.md",
+      "computedHash": "5ea86a00a7bbdd4e278d9573e4c677460a818deaa63503c6f8d0a987601f5fab"
+    }
+  }
+}

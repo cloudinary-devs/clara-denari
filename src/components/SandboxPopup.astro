@@ -34,6 +34,10 @@
 </div>
 
 <script>
+  import { checkWatermarkUrl } from '../utils/agentTools.js';
+  import { sa } from '../i18n/sa';
+  import { setLabWork, getLabWork } from '../utils/labProgress.js';
+
   // Sandbox popup functionality
   document.addEventListener('DOMContentLoaded', () => {
     const sandboxPopup = document.getElementById('sandbox-popup');
@@ -165,6 +169,14 @@
                         class="max-w-full border border-border rounded"
                         alt="Transformation preview"
                       />
+                      <video
+                        id="preview-video"
+                        class="max-w-full border border-border rounded hidden"
+                        controls
+                        muted
+                        loop
+                        playsinline
+                      ></video>
                     </div>
                   </div>
                   
@@ -202,7 +214,7 @@
                   
                   <!-- Lab Results Storage (always shown) -->
                   <div id="lab-results-container" class="lab-results-storage p-4 border border-sage rounded-lg" style="background: linear-gradient(135deg, #1a2f1a 0%, #0f1a0f 25%, #0a0f0a 50%, #050a05 75%, #020502 100%);">
-                    <h4 class="text-sage text-lg font-bold mb-3" style="text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);">Lab Results:</h4>
+                    <h4 id="lab-results-title" class="text-sage text-lg font-bold mb-3" style="text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);">Lab Results:</h4>
                     <div id="stored-results" class="text-foreground text-sm space-y-1" style="text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);">
                       <p class="text-muted-foreground italic">No results yet. Complete the lab test above to see your findings.</p>
                     </div>
@@ -259,6 +271,7 @@
       const formatSelect = document.getElementById('format') as HTMLSelectElement;
       const generatedUrlInput = document.getElementById('generated-url') as HTMLInputElement;
       const previewImage = document.getElementById('preview-image') as HTMLImageElement;
+      const previewVideo = document.getElementById('preview-video') as HTMLVideoElement;
       const submitAnswerBtn = document.getElementById('submit-answer') as HTMLButtonElement;
       const clearAnswerBtn = document.getElementById('clear-answer') as HTMLButtonElement;
       const testResult = document.getElementById('test-result') as HTMLDivElement;
@@ -266,7 +279,7 @@
       const storedResults = document.getElementById('stored-results') as HTMLDivElement;
       
       if (!cloudNameInput || !publicIdInput || !transformationInput || !formatSelect || 
-          !generatedUrlInput || !previewImage || !submitAnswerBtn || !clearAnswerBtn || 
+          !generatedUrlInput || !previewImage || !previewVideo || !submitAnswerBtn || !clearAnswerBtn || 
           !testResult || !successMessage || !storedResults) {
         console.error('Some sandbox elements not found');
         return;
@@ -280,20 +293,31 @@
         
         if (!cloudName || !publicId) return;
         
-        const baseUrl = `https://res.cloudinary.com/${cloudName}/image/upload`;
+        const isVideoLab = window.location.pathname.includes('lab_video');
+        const baseUrl = `https://res.cloudinary.com/${cloudName}/${isVideoLab ? 'video' : 'image'}/upload`;
         const transformPath = transformation ? `/${transformation}` : '';
-        const formatExt = format !== 'auto' ? `.${format}` : '';
+        // Video labs play the trimmed film itself (.mp4), unless an image format is picked for a still frame.
+        const stillFrame = isVideoLab && ['jpg', 'png', 'webp', 'avif'].includes(format);
+        const formatExt = format !== 'auto' ? `.${format}` : (isVideoLab ? '.mp4' : '');
         
         const url = `${baseUrl}${transformPath}/${publicId}${formatExt}`;
         generatedUrlInput.value = url;
-        previewImage.src = url;
+        const showVideo = isVideoLab && !stillFrame;
+        previewVideo.classList.toggle('hidden', !showVideo);
+        previewImage.classList.toggle('hidden', showVideo);
+        if (showVideo) {
+          if (previewVideo.getAttribute('src') !== url) previewVideo.src = url;
+        } else {
+          previewVideo.removeAttribute('src');
+          previewImage.src = url;
+        }
       }
       
       // Check if we're on a lab page
       function isLabPage() {
         const path = window.location.pathname;
         return path.includes('lab_1') || path.includes('lab_2') || path.includes('/1') || path.includes('/2') || path.includes('lab_3') || path.includes('/3') || path.includes('lab_4') || path.includes('/4')
-          || path.includes('lab_vault') || path.includes('lab_social') || path.includes('lab_press') || path.includes('lab_og');
+          || path.includes('lab_close') || path.includes('lab_watermark') || path.includes('lab_video');
       }
       
       // Get current lab based on URL
@@ -368,72 +392,51 @@
           };
         }
 
-        if (path.includes('lab_vault')) {
-          return {
-            name: 'Lab S1',
-            correctAnswer: 'tag=vesper-launch-2025 AND verified=true',
-            question: 'The Secret Agent can search the entire vault instantly. What should Clara tell it to search for first?',
-            options: [
-              { value: 'Every file with "watch" in the name', text: 'Every file with "watch" in the name' },
-              { value: 'The most recently uploaded images', text: 'The most recently uploaded images' },
-              { value: 'tag=vesper-launch-2025 AND verified=true', text: 'Only assets tagged vesper-launch-2025 and marked verified' },
-              { value: 'Whatever looks the most polished', text: 'Whatever looks the most polished' }
-            ],
-            successMessage: 'Exactly. The Agent can move at incredible speed, but it will only surface trustworthy results if Clara tells it exactly what "trustworthy" means — a specific tag and a verified flag, not a vibe.',
-            defaultCloudName: 'claradenari',
-            defaultPublicId: 'samples/coffee',
-            defaultTransformation: 'f_auto,q_auto,w_400'
-          };
-        }
-        if (path.includes('lab_social')) {
-          return {
-            name: 'Lab S2',
-            correctAnswer: 'c_fill,g_auto,ar_1:1',
-            question: 'Which transformation correctly crops the verified hero image to a 1:1 square for social, without distorting or cutting off the watch face?',
-            options: [
-              { value: 'c_scale,w_100,h_100', text: 'c_scale,w_100,h_100 (stretches the image)' },
-              { value: 'c_fill,g_south,ar_1:1', text: 'c_fill,g_south,ar_1:1 (crops off the top)' },
-              { value: 'c_fill,g_auto,ar_1:1', text: 'c_fill,g_auto,ar_1:1 (smart-crops around the subject)' },
-              { value: 'e_grayscale', text: 'e_grayscale (no crop at all)' }
-            ],
-            successMessage: 'Correct! g_auto lets Cloudinary’s content-aware cropping keep the watch centered, no matter what aspect ratio the channel needs.',
-            defaultCloudName: 'claradenari',
-            defaultPublicId: 'cd-watch',
-            defaultTransformation: 'c_fill,g_auto,ar_1:1,w_400'
-          };
-        }
-        if (path.includes('lab_press')) {
+        if (path.includes('lab_watermark')) {
+          const logoTransformation = 'f_auto,q_auto,w_800/l_346f4944-3ded-4c12-9cde-406d823755cd/c_scale,w_150/fl_layer_apply,g_south_east,x_20,y_20';
           return {
             name: 'Lab S3',
-            correctAnswer: 'fl_c2pa',
-            question: 'Which flag proves a press image’s origin and edit history to a journalist, via Content Credentials?',
+            correctAnswer: 'full',
+            optionsAreCode: true,
+            question: sa('sa.sandbox.lab4.question'),
             options: [
-              { value: 'e_sepia', text: 'e_sepia' },
-              { value: 'fl_attachment', text: 'fl_attachment' },
-              { value: 'fl_c2pa', text: 'fl_c2pa' },
-              { value: 'q_auto', text: 'q_auto' }
+              { value: 'noapply', text: 'f_auto,q_auto,w_800/l_346f4944-3ded-4c12-9cde-406d823755cd/c_scale,w_150' },
+              { value: 'text', text: 'f_auto,q_auto,w_800/l_text:Arial_60_bold:Maison%20Vesper,co_white/fl_layer_apply,g_south_east,x_20,y_20' },
+              { value: 'full', text: logoTransformation },
+              { value: 'underlay', text: 'f_auto,q_auto,w_800/u_346f4944-3ded-4c12-9cde-406d823755cd/c_scale,w_150/fl_layer_apply,g_south_east,x_20,y_20' }
             ],
-            successMessage: 'Right — fl_c2pa attaches the Content Credentials manifest, so anyone downstream can verify exactly which tools touched this image and when.',
-            defaultCloudName: 'claradenari',
-            defaultPublicId: 'samples/shoes',
-            defaultTransformation: 'fl_c2pa,f_auto,q_auto,w_400'
+            successMessage: sa('sa.sandbox.lab4.success'),
+            // The right answer is shown in the preview, and that is the URL the Agent checks.
+            onCorrect: () => {
+              transformationInput.value = logoTransformation;
+              updateUrl();
+            },
+            defaultCloudName: 'maison-vesper',
+            defaultPublicId: 'v1794480527/crepusculaire-2000',
+            defaultTransformation: 'f_auto,q_auto,w_800'
           };
         }
-        if (path.includes('lab_og')) {
+        if (path.includes('lab_video')) {
           return {
-            name: 'Lab S4',
-            correctAnswer: 'w_1200,h_630,c_fill',
-            question: 'Which transformation produces a correctly-sized Open Graph image so the launch link preview looks right everywhere it’s shared?',
+            name: 'Lab S5',
+            correctAnswer: 'so_1',
+            question: sa('sa.sandbox.lab5.question'),
             options: [
-              { value: 'w_100,h_100,c_thumb', text: 'w_100,h_100,c_thumb' },
-              { value: 'w_1200,h_630,c_fill', text: 'w_1200,h_630,c_fill' },
-              { value: 'w_4000,h_3000,c_scale', text: 'w_4000,h_3000,c_scale' },
-              { value: 'ar_9:16,c_crop', text: 'ar_9:16,c_crop' }
+              { value: 'eo_1', text: 'eo_1' },
+              { value: 'du_1', text: 'du_1' },
+              { value: 'so_1', text: 'so_1' },
+              { value: 'e_trim', text: 'e_trim' }
             ],
-            successMessage: '1200×630 is the standard Open Graph size — the launch announcement will render cleanly on every platform it’s shared to.',
-            defaultCloudName: 'claradenari',
-            defaultPublicId: 'samples/landscapes/nature-mountains',
-            defaultTransformation: 'w_1200,h_630,c_fill,f_auto,q_auto'
+            successMessage: sa('sa.sandbox.lab5.success'),
+            // The right answer trims the film in the preview, and that is the URL the Agent checks.
+            onCorrect: () => {
+              transformationInput.value = 'so_1,w_400';
+              updateUrl();
+            },
+            resourceType: 'video',
+            defaultCloudName: 'maison-vesper',
+            defaultPublicId: 'v1796165221/launch-video',
+            defaultTransformation: 'w_400'
           };
         }
 
@@ -459,14 +462,35 @@
         
         const selectedAnswer = selectedRadio.value;
         const timestamp = new Date().toLocaleString();
+
+        // Some labs make the learner build the real transformation before the answer counts.
+        const problem = currentLab.check
+          ? currentLab.check(transformationInput.value, publicIdInput.value, generatedUrlInput.value)
+          : null;
+        if (problem) {
+          testResult.textContent = problem;
+          testResult.className = 'mt-3 text-sm font-bold text-destructive';
+          return;
+        }
         
         if (selectedAnswer === correctAnswer) {
+          currentLab.onCorrect?.();
           testResult.textContent = `✓ Correct! You found the solution: ${correctAnswer}`;
           testResult.className = 'mt-3 text-sm font-bold text-sage';
           
           // Show special success message
           successMessage.classList.remove('hidden');
           
+          // Keep what the learner built so the Secret Agent can verify it
+          if (currentLab.name.startsWith('Lab S')) {
+            setLabWork(currentLab.name, {
+              answer: selectedAnswer,
+              url: generatedUrlInput.value,
+              transformation: transformationInput.value,
+              publicId: publicIdInput.value
+            });
+          }
+
           // Store result only if correct
           storeResult(currentLab.name, selectedAnswer, true, timestamp);
           
@@ -561,7 +585,7 @@
         const optionsContainer = document.getElementById('lab-test-options');
         const successTextElement = document.getElementById('success-message-text');
         
-        if (titleElement) titleElement.textContent = `${currentLab.name} Test:`;
+        if (titleElement) titleElement.textContent = sa('sa.sandbox.test_title', 'Lab Test:', { lab: labDisplayName(currentLab.name) });
         if (questionElement) questionElement.textContent = currentLab.question;
         if (successTextElement) successTextElement.textContent = currentLab.successMessage;
         
@@ -569,10 +593,10 @@
           optionsContainer.innerHTML = '';
           currentLab.options.forEach(option => {
             const label = document.createElement('label');
-            label.className = 'flex items-center space-x-2 cursor-pointer';
+            label.className = `flex ${currentLab.optionsAreCode ? 'items-start' : 'items-center'} space-x-2 cursor-pointer`;
             label.innerHTML = `
-              <input type="radio" name="lab-answer" value="${option.value}" class="text-muted-foreground">
-              <span class="text-foreground">${option.text}</span>
+              <input type="radio" name="lab-answer" value="${option.value}" class="text-muted-foreground${currentLab.optionsAreCode ? ' mt-1' : ''}">
+              <span class="text-foreground${currentLab.optionsAreCode ? ' font-mono text-xs break-all' : ''}">${option.text}</span>
             `;
             optionsContainer.appendChild(label);
           });
@@ -589,7 +613,7 @@
         if (labCompleted) {
           disableTestButtons();
           testResult.classList.remove('hidden');
-          testResult.textContent = `✓ ${currentLab.name} already completed successfully!`;
+          testResult.textContent = `✓ ${labDisplayName(currentLab.name)} already completed successfully!`;
           testResult.className = 'mt-3 text-sm font-bold text-sage';
           successMessage.classList.remove('hidden');
         } else {
@@ -619,20 +643,42 @@
         updateResultsDisplay();
       }
       
+      // Secret Agent labs are stored under internal keys (Lab S1…S5) but are Labs 1 to 5 on screen.
+      const SECRET_AGENT_LAB_NUMBERS: Record<string, string> = {
+        'Lab S1': 'Lab 1', 'Lab S2': 'Lab 2', 'Lab S4': 'Lab 3', 'Lab S3': 'Lab 4', 'Lab S5': 'Lab 5'
+      };
+      const labDisplayName = (name: string) => SECRET_AGENT_LAB_NUMBERS[name] || name;
+
       function updateResultsDisplay() {
-        const results = JSON.parse(localStorage.getItem('labResults') || '[]');
+        // Each adventure shows only its own labs. Secret Agent labs are keyed 'Lab S…'.
+        const inSecretAgent = window.location.pathname.includes('/secret-agent');
+        const results = (JSON.parse(localStorage.getItem('labResults') || '[]') as any[])
+          .filter((result) => /^Lab S/.test(result.lab) === inSecretAgent);
         
         if (results.length === 0) {
           storedResults.innerHTML = '<p class="text-muted-foreground italic">No results yet. Complete the lab test above to see your findings.</p>';
           return;
         }
         
+        // Secret Agent labs are stored under internal keys. Show them as Lab 1 to 5, in
+        // order, with a description of what was done (the stored answer is just a quiz key).
+        const secretAgentLabs: Record<string, { order: number; name: string; text?: string }> = {
+          'Lab S1': { order: 1, name: 'Lab 1' },
+          'Lab S2': { order: 2, name: 'Lab 2' },
+          'Lab S4': { order: 3, name: 'Lab 3' },
+          'Lab S3': { order: 4, name: 'Lab 4', text: sa('sa.sandbox.result.lab4') },
+          'Lab S5': { order: 5, name: 'Lab 5', text: sa('sa.sandbox.result.lab5') }
+        };
+        const shown = results
+          .map((result: any, index: number) => ({ result, index, info: secretAgentLabs[result.lab] }))
+          .sort((x: any, y: any) => (x.info ? x.info.order : 0) - (y.info ? y.info.order : 0) || x.index - y.index);
+
         let html = '';
-        results.forEach((result: any, index: number) => {
+        shown.forEach(({ result, info }: any) => {
           const statusIcon = result.correct ? '✓' : '✗';
           const statusColor = result.correct ? 'text-sage' : 'text-destructive';
           html += `<div class="flex justify-between items-center py-1">
-            <span>${result.lab}: ${result.answer}</span>
+            <span>${info ? info.name : result.lab}: ${info?.text && result.correct ? info.text : result.answer}</span>
             <span class="${statusColor}">${statusIcon}</span>
           </div>`;
         });
@@ -667,6 +713,8 @@
         
         if (labCompleted) {
           continueBtn.style.display = 'block';
+          // The last Secret Agent lab (the film) leads on to the final dossier.
+          continueBtn.textContent = currentLab.name === 'Lab S5' ? sa('sa.sandbox.to_dossier') : currentLab.name.startsWith('Lab S') ? sa('sa.sandbox.back_showroom') : 'Continue';
           (continueBtn as HTMLButtonElement).disabled = false;
           continueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
         } else {
@@ -689,18 +737,6 @@
         else if (currentLab.name === 'Lab 4') {
           return '/mysterious-transformations/the_dome';
         }
-        else if (currentLab.name === 'Lab S1') {
-          return '/secret-agent/vault_reveal';
-        }
-        else if (currentLab.name === 'Lab S2') {
-          return '/secret-agent/press_room';
-        }
-        else if (currentLab.name === 'Lab S3') {
-          return '/secret-agent/email_launch';
-        }
-        else if (currentLab.name === 'Lab S4') {
-          return '/secret-agent/dossier';
-        }
         return '#';
       }
       
@@ -716,6 +752,18 @@
       const continueBtn = document.getElementById('continue-btn');
       if (continueBtn) {
         continueBtn.addEventListener('click', () => {
+          // The last Secret Agent lab (the film) goes on to the final dossier.
+          if (getCurrentLab()?.name === 'Lab S5') {
+            window.location.href = '/secret-agent/dossier';
+            return;
+          }
+          // Other Secret Agent labs close the sandbox and go back to the lab page, where the Agent verifies the work
+          if (getCurrentLab()?.name.startsWith('Lab S')) {
+            const popup = document.getElementById('sandbox-popup');
+            popup?.classList.add('hidden');
+            popup?.classList.remove('flex');
+            return;
+          }
           const nextPageUrl = getNextPageUrl();
           if (nextPageUrl && nextPageUrl !== '#') {
             window.location.href = nextPageUrl;
@@ -746,10 +794,19 @@
           
           // Update URL with the new default values
           updateUrl();
-          
+
           showLabTest();
           generateQuiz();
           checkLabCompletion();
+
+          // Secret Agent quizzes are written in the current language, so rebuild them when it changes.
+          window.addEventListener('language-changed', () => {
+            if (getCurrentLab()?.name.startsWith('Lab S')) {
+              generateQuiz();
+              checkLabCompletion();
+              updateResultsDisplay();
+            }
+          });
         } else {
           hideLabTest();
         }

@@ -29,7 +29,8 @@ import { translations } from '../i18n/translations.js';
         const copyrightText = getTranslation('footer.copyright');
         
         // Create the complete HTML with proper styling
-        footerElement.innerHTML = `&copy; ${currentYear} <a href="https://cloudinary.com" target="_blank" class="text-sage hover:text-sage-deep underline transition-colors duration-200">Cloudinary</a>. ${copyrightText}`;
+        const privacyLink = `<a href="/mysterious-transformations/privacy" class="text-sage hover:text-sage-deep underline transition-colors duration-200">${getTranslation('footer.privacy')}</a>`;
+        footerElement.innerHTML = `&copy; ${currentYear} <a href="https://cloudinary.com" target="_blank" class="text-sage hover:text-sage-deep underline transition-colors duration-200">Cloudinary</a>. ${copyrightText} &middot; ${privacyLink}`;
         
         // Add click handler to the about link after a short delay to ensure DOM is ready
         setTimeout(() => {

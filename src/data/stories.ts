@@ -23,9 +23,9 @@ export const stories: Story[] = [
     tagline: "Midnight is coming for Maison Vesper. But the launch of the new Crepusculaire watch, the most expensive in history, has gone horribly awry. Clara Denari is on the case to track down whoever is sabotaging the moment that might make or break the Maison's reputation. Can you help her find the clues and solve the case before time runs out?",
     basePath: '/secret-agent',
     entryUrl: '/secret-agent',
-    thumbnail: 'https://res.cloudinary.com/claradenari/image/upload/f_auto,q_auto/cd-watch',
+    thumbnail: 'https://res.cloudinary.com/claradenari/image/upload/f_auto,q_auto/clara-denari/cd-watch',
     storageKey: 'secret_agent_evidence',
-    totalClues: 4
+    totalClues: 5
   },
   {
     id: 'mysterious-transformations',

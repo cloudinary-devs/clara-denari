@@ -1,7 +1,7 @@
 <template>
   <div class="game-action-container">
     <button
-      v-if="!collected"
+      v-if="unlocked && !collected"
       class="bg-black text-primary border-2 border-sage px-6 py-3 rounded-lg hover:bg-sage hover:text-black transition-colors duration-200 font-bold text-lg"
       style="text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);"
       @click="performAction"
@@ -12,9 +12,10 @@
 </template>
 
 <script>
-import { ref, computed } from 'vue';
-import { addEvidence } from '../utils/secretAgentHelpers.js';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { addEvidence, getEvidence } from '../utils/secretAgentHelpers.js';
 import evidenceData from '../data/secret_agent_items.json';
+import { useSa } from '../i18n/sa';
 
 export default {
   name: 'EvidenceAction',
@@ -35,10 +36,34 @@ export default {
     resultText: {
       type: String,
       default: ''
+    },
+    // A lab key ('S1'..): hide the button until the Secret Agent has signed off that lab.
+    requires: {
+      type: String,
+      default: ''
     }
   },
   setup(props) {
+    const { t } = useSa();
     const collected = ref(false);
+    const unlocked = ref(!props.requires);
+
+    const refresh = () => {
+      if (props.requires) {
+        try {
+          unlocked.value = JSON.parse(localStorage.getItem('secret_agent_verified') || '{}')[props.requires] === true;
+        } catch {
+          unlocked.value = false;
+        }
+      }
+      if (props.actionType === 'item') collected.value = getEvidence().includes(String(props.id));
+    };
+
+    onMounted(() => {
+      refresh();
+      window.addEventListener('agent_verified', refresh);
+    });
+    onBeforeUnmount(() => window.removeEventListener('agent_verified', refresh));
 
     const item = computed(() => {
       if (props.actionType === 'item') {
@@ -49,7 +74,7 @@ export default {
 
     const buttonText = computed(() => {
       if (props.actionType === 'item' && item.value) {
-        return props.label || `${item.value.instructions} ${item.value.name}`;
+        return props.label || t(`sa.evidence.${item.value.id}.button`, {}, `${item.value.instructions} ${item.value.name}`);
       }
       return props.label || 'Investigate';
     });
@@ -58,7 +83,7 @@ export default {
       if (props.actionType === 'item' && item.value) {
         addEvidence(props.id);
 
-        const result = props.resultText || item.value.result;
+        const result = props.resultText || t(`sa.evidence.${item.value.id}.result`, {}, item.value.result);
         if (typeof window !== 'undefined' && window.showNotificationPanel) {
           window.showNotificationPanel(result, 4000);
         }
@@ -73,6 +98,7 @@ export default {
 
     return {
       collected,
+      unlocked,
       buttonText,
       performAction
     };
