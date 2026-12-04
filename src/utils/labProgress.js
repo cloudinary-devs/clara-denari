@@ -83,10 +83,6 @@ export function clearVaultForLab(labKey) {
 
 // ---- Agent sign-off ------------------------------------------------------
 
-export function isVerified(labKey) {
-  return read(VERIFIED_KEY, {})[labKey] === true;
-}
-
 export function setVerified(labKey, value = true) {
   const verified = read(VERIFIED_KEY, {});
   verified[labKey] = value;

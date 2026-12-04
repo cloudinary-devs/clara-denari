@@ -9,10 +9,11 @@ export interface Props {
   condition?: string;
   resultText?: string;
   resultKey?: string;
+  evidenceId?: string;
   showResultOnly?: boolean;
 }
 
-const { url, instructions = "", action = "", actionKey = "", condition = "none", resultText = "", resultKey = "", showResultOnly = false } = Astro.props;
+const { url, instructions = "", action = "", actionKey = "", condition = "none", resultText = "", resultKey = "", evidenceId = "", showResultOnly = false } = Astro.props;
 
 // Get localized action text
 function getLocalizedAction() {
@@ -44,6 +45,7 @@ const localizedAction = getLocalizedAction();
     data-condition={condition}
     data-result-text={resultText}
     data-result-key={resultKey}
+    data-evidence-id={evidenceId}
     data-show-result-only={showResultOnly}
     data-action-key={actionKey}
     id={`page-btn-${url || 'result'}`}
@@ -55,6 +57,7 @@ const localizedAction = getLocalizedAction();
 <script>
   // Import translations for global access
   import { translations } from '../i18n/translations.js';
+  import { addEvidence } from '../utils/secretAgentHelpers.js';
   
   // Make translations available globally
   if (typeof window !== 'undefined') {
@@ -220,6 +223,10 @@ const localizedAction = getLocalizedAction();
           }
         }
         
+        // Moving on logs this page's evidence (Secret Agent story), so the dossier stays complete
+        const evidenceId = button.getAttribute('data-evidence-id');
+        if (evidenceId) addEvidence(evidenceId);
+
         // Navigate to the page if URL is provided
         if (url) {
           window.location.href = `/${url}`;

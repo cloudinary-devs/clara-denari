@@ -98,3 +98,5 @@ appsettings.json
 local.settings.json
 
 .DS_Store
+# Local Netlify folder
+.netlify

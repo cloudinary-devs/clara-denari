@@ -58,36 +58,7 @@ const checkAllItemsCollected = () => {
               <!-- Holopin badge, issued through our own endpoint when the case is solved -->
               <HolopinBadge story="mysterious-transformations" />
 
-              <!-- Badge Display and QR Code -->
-              <div class="flex flex-col sm:flex-row gap-6 mb-6">
-                <!-- Badge Image -->
-                <div class="flex-1">
-                 
-                  <div class="p-4">
-                    <img 
-                      src="/badges/clara-denari-completion-badge.png" 
-                      alt="Clara Denari Completion Badge"
-                      class="w-full max-w-xs mx-auto rounded-lg shadow-lg"
-                      onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMzc0MTUxIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODAiIGZpbGw9IiM0RjQ2NTEiLz4KPHRleHQgeD0iMTAwIiB5PSIxMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI0ZGRkZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q2xhcmEgRGVuYXJpPC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjEzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSIjRkZGRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db21wbGV0ZWQhPC90ZXh0Pgo8L3N2Zz4K'"
-                    />
-                  </div>
-                </div>
-                
-                <!-- QR Code -->
-                <div class="flex-1">
-                
-                  <div class="p-4">
-                    <img 
-                      src="/badges/qr.png" 
-                      alt="QR Code for Clara Denari Badge"
-                      class="w-full max-w-xs mx-auto rounded-lg shadow-lg"
-                      onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRkZGRkZGIi8+CjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIGZpbGw9IiMwMDAwMDAiLz4KPHRleHQgeD0iMTAwIiB5PSIxMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzAwMDAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UVIgQ29kZTwvdGV4dD4KPC9zdmc+Cg=='"
-                    />
-                 
-                  </div>
-                </div>
-              </div>
-              
+             
              
               
              
@@ -157,7 +128,8 @@ const checkAllItemsCollected = () => {
       }
 
       // Update all elements with data-translation-key
-      const elements = document.querySelectorAll('[data-translation-key]');
+      // (the footer manages its own HTML translation, so it is left alone)
+      const elements = document.querySelectorAll('[data-translation-key]:not(#footer-text)');
       elements.forEach(element => {
         const key = element.getAttribute('data-translation-key');
         if (key) {

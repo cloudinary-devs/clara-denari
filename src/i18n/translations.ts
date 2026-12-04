@@ -769,10 +769,10 @@ export const translations: Translations = {
     'pt-br': 'Parabéns! Você conquistou um badge do Holopin por completar este desafio.'
   },
   'holopin.reward.claim': {
-    en: 'Claim Holopin',
-    fr: 'Réclamer Holopin',
-    es: 'Reclamar Holopin',
-    'pt-br': 'Reivindicar Holopin'
+    en: 'Claim your Holopin badge',
+    fr: 'Réclamer votre badge Holopin',
+    es: 'Reclamar tu badge de Holopin',
+    'pt-br': 'Reivindicar seu badge do Holopin'
   },
   'holopin.badge.issuing': {
     en: 'Preparing your Holopin badge…',

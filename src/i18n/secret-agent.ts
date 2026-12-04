@@ -45,12 +45,6 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     'pt-br': `Clara examina o Crepusculaire 2000. "Um pouco espalhafatoso", pensa. Em voz alta, pergunta a Monsieur Lenoir: "Mostre-me o conjunto de imagens que precisam ser publicadas hoje à noite, e também as adulteradas." Monsieur Lenoir mostra a Clara a imagem do relógio e os materiais de uma campanha publicitária premium.<br/><br/>Depois mostra imagens que, de algum jeito, foram parar na dark web: o mesmo relógio com uma enorme sobreposição dizendo que ele é feito de plástico. Outras, com grafites adulterados de óculos bobos e bigodes.<br/><br/>"Isso é um desastre", diz Clara. "Mas logo vamos descobrir quem está por trás disso. Felizmente, tenho uma nova arma: meu agente secreto."`
   },
   'sa.watch.action': { en: 'Call the Secret Agent', fr: 'Appeler l\'Agent secret', es: `Llamar al Agente secreto`, 'pt-br': `Chamar o Agente Secreto` },
-  'sa.watch.result': {
-    en: `"Let's start from the beginning. Show me the original campaign assets."`,
-    fr: `« Reprenons depuis le début. Montrez-moi les visuels originaux de la campagne. »`,
-    es: `«Empecemos por el principio. Muéstreme los recursos originales de la campaña».`,
-    'pt-br': `"Vamos começar do início. Mostre-me os materiais originais da campanha."`
-  },
 
   // ---- Page: lab_vault (Lab 1) -------------------------------------------
   'sa.lab_vault.heading': { en: 'Lab 1: Determine the official images', fr: 'Lab 1: Déterminer les images officielles', es: `Lab 1: Determinar las imágenes oficiales`, 'pt-br': `Lab 1: Determinar as imagens oficiais` },
@@ -59,12 +53,6 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     fr: `Des images frauduleuses ont été téléversées sur le compte de Maison Vesper. « Vite, Monsieur Lenoir », dit Clara, « il faut distinguer les vraies images des fausses. » D'abord, Clara s'assure que le compte Maison Vesper peut générer la liste des images <code>official</code>, en ajoutant <code>Resource list</code> sous <code>Restricted image types</code> dans les paramètres de sécurité de la Console.<br/><br/>Puis elle se met au travail pour étiqueter les bons fichiers. Clara n'étiquette pas les fichiers à la main. Elle met en file d'attente les originaux approuvés et les reclasse via un ${manual('https://cloudinary.com/documentation/upload_presets', 'preset de téléversement ', SR_FR)} qui appose l'étiquette <code>official</code> sur chaque fichier à son arrivée.<br/><br/>Mais un preset n'est digne de confiance que selon ceux qui peuvent l'utiliser. Configurez-le, téléversez la file d'attente et vérifiez vos étiquettes. Demandez ensuite à l'Agent secret, en langage courant, de trouver tous les fichiers du compte de Maison Vesper qui portent l'étiquette, en s'appuyant sur la Resource list.`,
     es: `Se han subido imágenes falsas a la cuenta de Maison Vesper. «Rápido, Monsieur Lenoir», dice Clara, «tenemos que distinguir las verdaderas de las falsas». Primero, Clara se asegura de que la cuenta de Maison Vesper pueda generar una lista de las imágenes <code>official</code>, añadiendo <code>Resource list</code> en <code>Restricted image types</code> dentro de la configuración de seguridad de la Consola.<br/><br/>Luego se pone manos a la obra para etiquetar los archivos correctos. Clara no etiqueta los archivos a mano. Pone en cola los originales aprobados y los vuelve a archivar mediante un ${manual('https://cloudinary.com/documentation/upload_presets', 'preset de carga ', SR_ES)} que estampa la etiqueta <code>official</code> en cada archivo a medida que llega.<br/><br/>Pero un preset solo es tan confiable como quienes pueden usarlo. Configúralo, sube la cola y revisa tus etiquetas. Después pídele al Agente secreto, en lenguaje sencillo, que encuentre todos los archivos de la cuenta de Maison Vesper que llevan la etiqueta, comprobándolos con la Resource list.`,
     'pt-br': `Imagens falsas foram enviadas para a conta da Maison Vesper. "Rápido, Monsieur Lenoir", diz Clara, "precisamos separar as verdadeiras das falsas." Primeiro, Clara garante que a conta da Maison Vesper possa gerar uma lista das imagens <code>official</code>, adicionando <code>Resource list</code> em <code>Restricted image types</code> nas configurações de segurança do Console.<br/><br/>Depois, ela começa a etiquetar os arquivos corretos. Clara não etiqueta arquivos à mão. Ela coloca os originais aprovados em uma fila e os reenvia por meio de um ${manual('https://cloudinary.com/documentation/upload_presets', 'preset de upload ', SR_PT)} que carimba cada arquivo com a tag <code>official</code> assim que ele chega.<br/><br/>Mas um preset só é tão confiável quanto quem pode usá-lo. Configure-o, envie a fila e confira suas tags. Depois, peça ao Agente Secreto, em linguagem simples, que encontre todos os arquivos da conta da Maison Vesper que carregam a tag, conferindo com a Resource list.`
-  },
-  'sa.lab_vault.result': {
-    en: 'The Agent has signed off. On to the next piece of the launch.',
-    fr: 'L\'Agent a donné son feu vert. Passons à l\'élément suivant du lancement.',
-    es: `El Agente dio su visto bueno. Pasemos a la siguiente pieza del lanzamiento.`,
-    'pt-br': `O Agente deu o aval. Vamos à próxima peça do lançamento.`
   },
 
   // ---- Page: vault_reveal -------------------------------------------------
@@ -75,13 +63,7 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     es: `El Agente secreto pudo identificar rápidamente las imágenes que están bien etiquetadas.<br/><br/>«No adivinó cuál parecía más real», dice Clara. «Solo comprobó cuál habíamos identificado nosotros como oficial».<br/><br/>Aun así, hay un problema. Dos imágenes manipuladas se subieron a la cuenta mediante una descarga remota: la nube de Maison Vesper estaba dispuesta a traer una imagen de cualquier sitio web de internet. «El fetch abierto es la puerta», dice Clara. «Más vale que la cerremos».`,
     'pt-br': `O Agente Secreto conseguiu identificar rapidamente as imagens que estão corretamente etiquetadas.<br/><br/>"Ele não adivinhou qual parecia mais real", diz Clara. "Apenas verificou qual havíamos identificado como oficial."<br/><br/>Mesmo assim, há um problema. Duas imagens adulteradas foram enviadas para a conta por uma busca remota: a nuvem da Maison Vesper estava disposta a puxar uma imagem de qualquer site da internet. "O fetch aberto é a porta", diz Clara. "É melhor fecharmos."`
   },
-  'sa.vault_reveal.action': { en: 'Lock the door', fr: 'Verrouiller la porte', es: `Cerrar la puerta con llave`, 'pt-br': `Trancar a porta` },
-  'sa.vault_reveal.result': {
-    en: 'Clara opens the manual to the page on uploads.',
-    fr: 'Clara ouvre le manuel à la page sur les téléversements.',
-    es: `Clara abre el manual en la página sobre cargas.`,
-    'pt-br': `Clara abre o manual na página sobre uploads.`
-  },
+  'sa.vault_reveal.action': { en: 'Close the door', fr: 'Fermer la porte', es: `Cerrar la puerta`, 'pt-br': `Fechar a porta` },
 
   // ---- Page: lab_close (Lab 2) --------------------------------------------
   'sa.lab_close.heading': { en: 'Lab 2: Lock the Door', fr: 'Lab 2: Verrouiller la porte', es: `Lab 2: Cerrar la puerta con llave`, 'pt-br': `Lab 2: Trancar a porta` },
@@ -90,12 +72,6 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     fr: `Quelqu'un a pu téléverser des images sur le compte de Maison Vesper en abusant d'une politique de ${manual('https://cloudinary.com/documentation/fetch_remote_images', 'fetch ouvert ', SR_FR)}. Clara doit verrouiller le compte pour que seule Maison Vesper puisse récupérer des images depuis son propre site. Autorisez le fetch uniquement depuis <strong>maisonvesper.com</strong>, puis supprimez les dernières fausses images.`,
     es: `Alguien ha logrado subir imágenes a la cuenta de Maison Vesper abusando de una política de ${manual('https://cloudinary.com/documentation/fetch_remote_images', 'fetch abierto ', SR_ES)}. Clara necesita blindar la cuenta para que solo Maison Vesper pueda traer imágenes de su propio sitio web. Permite el fetch únicamente desde <strong>maisonvesper.com</strong> y luego elimina las imágenes falsas que quedan.`,
     'pt-br': `Alguém conseguiu enviar imagens para a conta da Maison Vesper abusando de uma política de ${manual('https://cloudinary.com/documentation/fetch_remote_images', 'fetch aberto ', SR_PT)}. Clara precisa blindar a conta para que somente a Maison Vesper possa buscar imagens do próprio site. Permita o fetch apenas de <strong>maisonvesper.com</strong> e depois exclua as imagens falsas que restarem.`
-  },
-  'sa.lab_close.result': {
-    en: 'Fetch is locked and the two fakes are gone. But a rogue transformation has appeared on the hero image.',
-    fr: 'Le fetch est verrouillé et les deux faux ont disparu. Mais une transformation sauvage est apparue sur l\'image principale.',
-    es: `El fetch está bloqueado y las dos falsificaciones han desaparecido. Pero ha aparecido una transformación rebelde en la imagen principal.`,
-    'pt-br': `O fetch está bloqueado e as duas falsificações sumiram. Mas uma transformação rebelde apareceu na imagem principal.`
   },
 
   // ---- Page: rogue_transformation -----------------------------------------
@@ -107,7 +83,6 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     'pt-br': `Clara lembra que havia três imagens não autorizadas na conta da Maison Vesper. As duas imagens adulteradas foram removidas, mas ainda existe uma URL com uma sobreposição criada por uma transformação não autorizada. Alguém alterou uma imagem oficial apenas adicionando alguns parâmetros à URL. Isso não deveria ser possível.<br/><br/>"Nossa nuvem cria qualquer transformação que alguém peça", diz Clara. "Um desconhecido pode colocar o que quiser nas nossas imagens, então vamos acabar com isso agora mesmo."`
   },
   'sa.rogue.action': { en: 'Secure the URLs', fr: 'Sécuriser les URL', es: `Proteger las URL`, 'pt-br': `Proteger as URLs` },
-  'sa.rogue.result': { en: 'Time to protect the URLs.', fr: 'Il est temps de protéger les URL.', es: `Es hora de proteger las URL.`, 'pt-br': `Hora de proteger as URLs.` },
 
   // ---- Page: lab_url (Lab 3) ----------------------------------------------
   'sa.lab_url.heading': { en: 'Lab 3: Secure the URLs', fr: 'Lab 3: Sécuriser les URL', es: `Lab 3: Proteger las URL`, 'pt-br': `Lab 3: Proteger as URLs` },
@@ -116,12 +91,6 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     fr: `L'image d'origine de la montre est là, seule, sans incrustation. Un inconnu a tapé quelques paramètres dans son URL, et le cloud l'a générée et mise en cache pour que tout le monde la voie. Activez les ${manual('https://cloudinary.com/documentation/control_access_to_media#strict_transformations', 'transformations strictes', SR_FR)}, pour garantir que seules les transformations autorisées sont appliquées. Monsieur Lenoir supprime déjà les images mises en cache par l'URL de l'inconnu, en travaillant en arrière-plan. Pendant ce temps, Clara signe l'URL de la Maison, pour que seule la Maison puisse la modifier.`,
     es: `La imagen original del reloj aparece sola, sin superposición. Un desconocido escribió algunos parámetros en su URL, y la nube la generó y la guardó en caché para que cualquiera la viera. Activa las ${manual('https://cloudinary.com/documentation/control_access_to_media#strict_transformations', 'transformaciones estrictas', SR_ES)} para asegurarte de que solo se apliquen transformaciones autorizadas. Monsieur Lenoir ya está borrando las imágenes que la URL del desconocido dejó en caché, trabajando en segundo plano. Mientras tanto, Clara firma la URL de la Maison, para que solo la Maison pueda modificarla.`,
     'pt-br': `A imagem original do relógio aparece sozinha, sem sobreposição. Um desconhecido digitou alguns parâmetros na URL dela, e a nuvem a gerou e a guardou em cache para qualquer um ver. Ative as ${manual('https://cloudinary.com/documentation/control_access_to_media#strict_transformations', 'transformações estritas', SR_PT)} para garantir que somente transformações autorizadas sejam aplicadas. Monsieur Lenoir já está apagando as imagens que a URL do desconhecido deixou em cache, trabalhando em segundo plano. Enquanto isso, Clara assina a URL da própria Maison, para que somente a Maison possa alterá-la.`
-  },
-  'sa.lab_url.result': {
-    en: 'The URLs are protected. Time to check on Monsieur Lenoir.',
-    fr: 'Les URL sont protégées. Allons voir où en est Monsieur Lenoir.',
-    es: `Las URL están protegidas. Es hora de ver cómo va Monsieur Lenoir.`,
-    'pt-br': `As URLs estão protegidas. Hora de ver como está Monsieur Lenoir.`
   },
 
   // ---- Page: showroom -----------------------------------------------------
@@ -133,7 +102,6 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     'pt-br': `De volta ao showroom, Clara ouve o telefone de Monsieur Lenoir tocando sem parar. Mesmo que um frenético Monsieur Lenoir tenha removido as imagens em cache dos relógios adulterados, a CEO da Maison Vesper já viu algumas delas.<br/><br/>"Transformações estritas e URLs assinadas significam que ninguém vai conseguir criar outra sobreposição horrível", diz Clara. "Mas as imagens que as pessoas já viram estão por aí. Não podemos recolhê-las, então vamos marcar o que é nosso."`
   },
   'sa.showroom.action': { en: 'Mark what is ours', fr: 'Marquer ce qui est à nous', es: `Marcar lo que es nuestro`, 'pt-br': `Marcar o que é nosso` },
-  'sa.showroom.result': { en: 'Time to watermark the official images.', fr: 'Il est temps de filigraner les images officielles.', es: `Es hora de poner la marca de agua a las imágenes oficiales.`, 'pt-br': `Hora de colocar marca d'água nas imagens oficiais.` },
 
   // ---- Page: lab_watermark (Lab 4) ----------------------------------------
   'sa.lab_watermark.heading': { en: 'Lab 4: Watermark and version the image', fr: 'Lab 4: Filigraner et versionner l\'image', es: `Lab 4: Poner marca de agua y versionar la imagen`, 'pt-br': `Lab 4: Marca d'água e versão da imagem` },
@@ -144,12 +112,6 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     'pt-br': `A sobreposição na imagem oficial do relógio foi removida e o cache foi limpo, mas parece que é preciso mais para marcar as imagens como oficiais. Você pode adicionar uma marca d'água para garantir ao público que o que ele vê é o que vai receber.<br/><br/>A marca d'água da Maison Vesper já está na nuvem. No Lab, escolha a transformação certa para colocá-la sobre a imagem do relógio, em um canto e fixada em uma versão. Quando estiver certo, a imagem do relógio nesta página muda para a versão com marca d'água. Depois, o Agente vai conferir se ficou correto.`
   },
   'sa.lab_watermark.action': { en: 'On to the launch film', fr: 'Place au film de lancement', es: `Pasar a la película de lanzamiento`, 'pt-br': `Seguir para o filme de lançamento` },
-  'sa.lab_watermark.result': {
-    en: 'The Agent has signed off. On to the next last of the launch.',
-    fr: 'L\'Agent a donné son feu vert. Passons au dernier élément du lancement.',
-    es: `El Agente dio su visto bueno. Pasemos a lo último del lanzamiento.`,
-    'pt-br': `O Agente deu o aval. Vamos ao último item do lançamento.`
-  },
 
   // ---- Page: lab_video (Lab 5) --------------------------------------------
   'sa.lab_video.heading': { en: 'Lab 5: Trim the Film', fr: 'Lab 5: Couper le film', es: `Lab 5: Recortar la película`, 'pt-br': `Lab 5: Cortar o filme` },
@@ -160,12 +122,6 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     'pt-br': `"Há mais um problema", disse Monsieur Lenoir, que visivelmente relaxava. "Nosso vídeo de lançamento tem uma imagem de capa perdida, fora da marca, no primeiro segundo do filme, e ela não pode chegar aos nossos canais de marketing." "Isso a gente resolve fácil", disse Clara. "Vamos cortá-la no lab usando uma transformação."`
   },
   'sa.lab_video.action': { en: 'Open the Dossier', fr: 'Ouvrir le dossier', es: `Abrir el expediente`, 'pt-br': `Abrir o dossiê` },
-  'sa.lab_video.result': {
-    en: 'The film is trimmed. On to the final dossier.',
-    fr: 'Le film est coupé. Passons au dossier final.',
-    es: `La película está recortada. Pasemos al expediente final.`,
-    'pt-br': `O filme está cortado. Vamos ao dossiê final.`
-  },
 
   // ---- Page: dossier ------------------------------------------------------
   'sa.dossier.heading': { en: 'Midnight Dossier', fr: 'Le dossier de minuit', es: `El expediente de medianoche`, 'pt-br': `O dossiê da meia-noite` },
@@ -229,38 +185,10 @@ export const secretAgentTranslations: SecretAgentTranslations = {
     es: `Clara sube los archivos aprobados y los etiqueta. Ahora tiene el informe de lanzamiento aprobado y su manifiesto de recursos como única fuente de verdad. Ya puede comparar cualquier imagen manipulada con este registro.`,
     'pt-br': `Clara envia os arquivos aprovados e os etiqueta. Agora ela tem o briefing de lançamento aprovado e seu manifesto de materiais como única fonte da verdade. Já pode comparar qualquer imagem adulterada com este registro.`
   },
-  'sa.evidence.2.button': { en: 'Close the Vault', fr: 'Fermer le coffre', es: `Cerrar la bóveda`, 'pt-br': `Trancar o cofre` },
   'sa.evidence.2.name': { en: 'Vault', fr: 'Coffre', es: `Bóveda`, 'pt-br': `Cofre` },
-  'sa.evidence.2.result': {
-    en: 'The vault is closed to outsiders. Maison Vesper\'s cloud will now fetch images only from its own domain, so no more fakes can slip in.',
-    fr: 'Le coffre est fermé aux étrangers. Le cloud de Maison Vesper ne récupérera désormais des images que depuis son propre domaine : plus aucun faux ne pourra s\'y glisser.',
-    es: `La bóveda está cerrada para los extraños. La nube de Maison Vesper ahora traerá imágenes solo de su propio dominio, así que no se colarán más falsificaciones.`,
-    'pt-br': `O cofre está fechado para estranhos. A nuvem da Maison Vesper agora buscará imagens apenas do próprio domínio, então nenhuma falsificação a mais vai entrar.`
-  },
-  'sa.evidence.3.button': { en: 'Watermark the Social media assets', fr: 'Filigraner les visuels pour les réseaux sociaux', es: `Poner marca de agua a los recursos para redes sociales`, 'pt-br': `Colocar marca d'água nos materiais para redes sociais` },
   'sa.evidence.3.name': { en: 'Social media assets', fr: 'Visuels pour les réseaux sociaux', es: `Recursos para redes sociales`, 'pt-br': `Materiais para redes sociais` },
-  'sa.evidence.3.result': {
-    en: 'The official images carry the Maison Vesper watermark and the watermarked versions are added to the dossier.',
-    fr: 'Les images officielles portent le filigrane de Maison Vesper et les versions filigranées sont ajoutées au dossier.',
-    es: `Las imágenes oficiales llevan la marca de agua de Maison Vesper y las versiones con marca de agua se añaden al expediente.`,
-    'pt-br': `As imagens oficiais levam a marca d'água da Maison Vesper e as versões com marca d'água são adicionadas ao dossiê.`
-  },
-  'sa.evidence.4.button': { en: 'Secure the Image URLs', fr: 'Sécuriser les URL des images', es: `Proteger las URL de las imágenes`, 'pt-br': `Proteger as URLs das imagens` },
   'sa.evidence.4.name': { en: 'Image URLs', fr: 'URL des images', es: `URL de las imágenes`, 'pt-br': `URLs das imagens` },
-  'sa.evidence.4.result': {
-    en: 'The official image URLs are signed and strict transformations are on, so nobody else can add an overlay or have one cached.',
-    fr: 'Les URL des images officielles sont signées et les transformations strictes sont activées : personne d\'autre ne peut ajouter une incrustation ni en faire mettre une en cache.',
-    es: `Las URL de las imágenes oficiales están firmadas y las transformaciones estrictas están activadas, así que nadie más puede añadir una superposición ni lograr que se guarde una en caché.`,
-    'pt-br': `As URLs das imagens oficiais estão assinadas e as transformações estritas estão ativadas, então ninguém mais pode adicionar uma sobreposição nem fazer uma ser guardada em cache.`
-  },
-  'sa.evidence.5.button': { en: 'Trim the Release video', fr: 'Couper la vidéo de lancement', es: `Recortar el vídeo de lanzamiento`, 'pt-br': `Cortar o vídeo de lançamento` },
   'sa.evidence.5.name': { en: 'Release video', fr: 'Vidéo de lancement', es: `Vídeo de lanzamiento`, 'pt-br': `Vídeo de lançamento` },
-  'sa.evidence.5.result': {
-    en: 'The campaign launch video is trimmed, completing the dossier.',
-    fr: 'La vidéo de lancement de la campagne est coupée, ce qui complète le dossier.',
-    es: `El vídeo de lanzamiento de la campaña está recortado, con lo que se completa el expediente.`,
-    'pt-br': `O vídeo de lançamento da campanha está cortado, o que completa o dossiê.`
-  },
 
   // ---- Evidence ledger / vault pane / agent panel chrome -------------------
   'sa.ledger.title': { en: 'Official Launch Brief', fr: 'Dossier de lancement officiel', es: `Informe de lanzamiento oficial`, 'pt-br': `Briefing de lançamento oficial` },

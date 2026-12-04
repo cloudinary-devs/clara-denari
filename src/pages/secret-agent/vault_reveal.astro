@@ -4,7 +4,6 @@ import Page from '../../components/Page.astro';
 import SecretAgentLayout from '../../components/SecretAgentLayout.astro';
 import Typewriter from '../../components/Typewriter.astro';
 import NotificationPanel from '../../components/NotificationPanel.astro';
-import EvidenceAction from '../../components/EvidenceAction.vue';
 import GameAction from '../../components/GameAction.vue';
 
 const title = 'Securing the Assets';
@@ -35,9 +34,6 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/v179536923
 
     <NotificationPanel />
 
-    <div class="w-full flex flex-col sm:flex-row gap-4 justify-center mb-6">
-      <EvidenceAction id="2" client:load />
-    </div>
 
     <div class="w-full flex justify-center">
 
@@ -53,11 +49,10 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/v179536923
         /> 
       <Page
         url="secret-agent/lab_close"
+        evidenceId="2"
         actionKey="sa.vault_reveal.action"
-        resultKey="sa.vault_reveal.result"
-        action="Lock the door"
-        condition="evidence_2"
-        resultText="Clara opens the manual to the page on uploads."
+        action="Close the door"
+        condition="none"
       />
     </div>
   </div>

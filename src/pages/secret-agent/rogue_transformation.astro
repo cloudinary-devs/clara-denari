@@ -4,7 +4,6 @@ import Page from '../../components/Page.astro';
 import SecretAgentLayout from '../../components/SecretAgentLayout.astro';
 import Typewriter from '../../components/Typewriter.astro';
 import NotificationPanel from '../../components/NotificationPanel.astro';
-import EvidenceAction from '../../components/EvidenceAction.vue';
 import GameAction from '../../components/GameAction.vue';
 
 const title = 'The Rogue Transformation';
@@ -35,7 +34,6 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/v179537162
     <NotificationPanel />
 
     <div class="w-full flex flex-row flex-wrap items-center justify-center gap-4 mb-6">
-      <EvidenceAction id="4" client:load />
       <GameAction
         id="order_pizza"
         actionType="text"
@@ -47,11 +45,10 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/v179537162
       />
       <Page
         url="secret-agent/lab_url"
+        evidenceId="4"
         actionKey="sa.rogue.action"
-        resultKey="sa.rogue.result"
         action="Secure the URLs"
-        condition="evidence_4"
-        resultText="Time to protect the URLs."
+        condition="none"
       />
     </div>
   </div>
