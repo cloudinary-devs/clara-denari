@@ -1,5 +1,5 @@
 <template>
-  <div class="c2pa-web-component" v-if="showComponent">
+  <div class="c2pa-web-component">
     <div class="popover-container" ref="popoverContainer">
       <!-- C2PA web components will be inserted here -->
     </div>
@@ -80,95 +80,46 @@ const createPopover = () => {
   
   // Set manifest data if available
   if (manifestStore.value) {
-    setTimeout(() => {
-      const manifestSummary = popoverContainer.value.querySelector('cai-manifest-summary-v2')
-      if (manifestSummary) {
-        // Get the signer name from signature_info.common_name
-        const signerName = manifestStore.value.activeManifest?.signatureInfo?.common_name || 
-                          manifestStore.value.activeManifest?.signatureInfo?.issuer ||
-                          'Cloudinary';
-        
-        // Create a producer object with the signer information
-        const producer = {
-          name: signerName,
-          type: 'organization',
-          identifier: manifestStore.value.activeManifest?.signatureInfo?.cert_serial_number
-        };
-        
-        // Check if there are existing assertions and add creator info if missing
-        const existingAssertions = manifestStore.value.activeManifest?.assertions?.data || [];
-        
-        // Add stds.schema-org.CreativeWork assertion if not present
-        const hasCreativeWork = existingAssertions.some(a => a.label === 'stds.schema-org.CreativeWork');
-        const assertions = {
-          ...manifestStore.value.activeManifest?.assertions,
-          data: hasCreativeWork ? existingAssertions : [
-            ...existingAssertions,
-            {
-              label: 'stds.schema-org.CreativeWork',
-              data: {
-                '@context': 'https://schema.org',
-                '@type': 'CreativeWork',
-                author: [
-                  {
-                    '@type': 'Organization',
-                    name: signerName
-                  }
-                ]
-              }
-            }
-          ]
-        };
-        
-        // Transform camelCase to snake_case for c2pa-wc compatibility
-        const transformedManifestStore = {
-          ...manifestStore.value,
-          activeManifest: manifestStore.value.activeManifest ? {
-            ...manifestStore.value.activeManifest,
-            // Set multiple fields that might be used for "Recorded by"
-            claim_generator: manifestStore.value.activeManifest.claimGenerator || signerName,
-            producer: producer, // Add producer field
-            author: signerName, // Add author field directly
-            assertions: assertions, // Add assertions with creator info
-            signature_info: {
-              ...manifestStore.value.activeManifest.signatureInfo,
-              issuer: manifestStore.value.activeManifest.signatureInfo?.issuer,
-              common_name: manifestStore.value.activeManifest.signatureInfo?.common_name,
-              cert_serial_number: manifestStore.value.activeManifest.signatureInfo?.cert_serial_number,
-              time: manifestStore.value.activeManifest.signatureInfo?.time,
-              alg: manifestStore.value.activeManifest.signatureInfo?.alg
-            },
-            claim_generator_info: manifestStore.value.activeManifest.claimGeneratorInfo && manifestStore.value.activeManifest.claimGeneratorInfo.length > 0
-              ? manifestStore.value.activeManifest.claimGeneratorInfo
-              : [
-                  { 
-                    name: signerName,
-                    version: '1.0',
-                    icon: null
-                  }
-                ],
-            instance_id: manifestStore.value.activeManifest.instanceId,
-            verified_identities: manifestStore.value.activeManifest.verifiedIdentities,
-            // Add title if not present (sometimes used for display)
-            title: manifestStore.value.activeManifest.title || `Signed by ${signerName}`
-          } : null
-        }
-        
-        // Set the transformed manifest store
-        manifestSummary.manifestStore = transformedManifestStore
-        
-        // Set inspect URL with the new Content Authenticity verification URL
-        const verifyUrl = `https://verify.contentauthenticity.org/?source=${encodeURIComponent(props.imageSrc)}`
-        manifestSummary.inspectUrl = verifyUrl
-        
-        // Log the transformed data for debugging
-        console.log('Full manifestStore being set:', transformedManifestStore)
-        console.log('activeManifest.producer:', transformedManifestStore.activeManifest?.producer)
-        console.log('activeManifest.claim_generator:', transformedManifestStore.activeManifest?.claim_generator)
-        console.log('activeManifest.claim_generator_info:', transformedManifestStore.activeManifest?.claim_generator_info)
-        console.log('activeManifest.assertions.data:', transformedManifestStore.activeManifest?.assertions?.data)
-        console.log('Number of assertions:', transformedManifestStore.activeManifest?.assertions?.data?.length)
+    setTimeout(async () => {
+      const manifestSummary = popoverContainer.value?.querySelector('cai-manifest-summary-v2')
+      if (!manifestSummary) return
+
+      const info = manifestStore.value.activeManifest?.signatureInfo
+      const signerName = info?.common_name || info?.issuer || ''
+
+      // The popup reads a summary ({ recorder, name, ... }) that c2pa-wc builds from the manifest store
+      let summary = null
+      try {
+        const { getManifestSummaryData } = await import('c2pa-wc/dist/getManifestSummaryData.js')
+        summary = getManifestSummaryData(manifestStore.value)
+      } catch (error) {
+        console.warn('Could not build the C2PA summary, using the signer name instead:', error)
       }
+
+      // "Recorded by" falls back to the signer when the manifest names no claim generator
+      manifestSummary.manifestStore = {
+        recorder: summary?.recorder || signerName || null, // not shown (hidden below), kept for the popup's data
+        name: summary?.name || null,
+        nameVerifier: summary?.nameVerifier || null,
+        socialAccounts: summary?.socialAccounts || [],
+        contentSummaryTag: summary?.contentSummaryTag || null,
+        unrecordedChanges: summary?.unrecordedChanges || false,
+        doNotTrain: summary?.doNotTrain || false,
+        // The library's trust check flags these credentials, but the popup should still show them
+        error: false
+      }
+
+      // Hide the "Recorded by" line the popup draws itself (it lives inside the component's shadow DOM)
+      await manifestSummary.updateComplete
+      if (manifestSummary.shadowRoot && !manifestSummary.shadowRoot.querySelector('style[data-hide-recorded-by]')) {
+        const style = document.createElement('style')
+        style.setAttribute('data-hide-recorded-by', '')
+        style.textContent = '.subheader { display: none; }'
+        manifestSummary.shadowRoot.appendChild(style)
+      }
+
+      // "Inspect" opens the Content Authenticity verification page for this image
+      manifestSummary.inspectUrl = `https://verify.contentauthenticity.org/?source=${encodeURIComponent(props.imageSrc)}`
     }, 100)
   }
 }
