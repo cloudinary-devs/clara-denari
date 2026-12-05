@@ -243,6 +243,7 @@ export const secretAgentTranslations: SecretAgentTranslations = {
   },
   'sa.agent.ask_again': { en: '🔁 Ask the Agent again', fr: '🔁 Redemander à l\'Agent', es: `🔁 Volver a preguntar al Agente`, 'pt-br': `🔁 Perguntar ao Agente novamente` },
   'sa.agent.offline': { en: 'Go offline (tool-driven, no model)', fr: 'Passer hors ligne (piloté par les outils, sans modèle)', es: `Pasar a modo sin conexión (con herramientas, sin modelo)`, 'pt-br': `Ficar offline (guiado por ferramentas, sem modelo)` },
+  'sa.agent.skip_download': { en: 'Skip the download and go offline', fr: 'Ignorer le téléchargement et passer hors ligne', es: `Omitir la descarga y pasar a modo sin conexión`, 'pt-br': `Pular o download e ficar offline` },
   'sa.agent.loading': { en: 'Asking the Secret Agent...', fr: 'On interroge l\'Agent secret...', es: `Consultando al Agente secreto...`, 'pt-br': `Consultando o Agente Secreto...` },
   'sa.agent.download': {
     en: 'Give me a minute to download a local model...',

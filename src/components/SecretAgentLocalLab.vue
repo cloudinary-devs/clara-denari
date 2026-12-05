@@ -35,7 +35,14 @@
 
       <div v-if="status === 'loading'" class="text-foreground text-sm">
         <p class="mb-2">{{ t('sa.agent.loading') }} {{ loadProgress }}</p>
-        <p class="text-muted-foreground">{{ t('sa.agent.download') }}</p>
+        <p class="text-muted-foreground mb-3">{{ t('sa.agent.download') }}</p>
+        <!-- The download can be slow or stall: never leave the player without a way forward -->
+        <button
+          @click="skipToOffline"
+          class="bg-black text-foreground border-2 border-border px-6 py-3 min-h-[44px] rounded-lg hover:bg-sage hover:text-black transition-colors duration-200 font-bold"
+        >
+          {{ t('sa.agent.skip_download') }}
+        </button>
       </div>
 
       <div v-if="trace.length" class="space-y-2 mt-4">
@@ -125,7 +132,12 @@ export default {
     });
     onBeforeUnmount(() => window.removeEventListener('labCompleted', refreshUnlocked));
 
+    // Each model load gets a number; skipping to offline mode bumps it so a late load is thrown away
+    let loadId = 0;
+
     const start = async () => {
+      const myLoad = ++loadId;
+      const cancelled = () => myLoad !== loadId;
       status.value = 'loading';
       loadProgress.value = '';
       trace.value = [];
@@ -153,16 +165,23 @@ export default {
             }
           });
         } catch (loadErr) {
-          modelLoadFailed = true;
+          modelLoadFailed = !cancelled();
           throw loadErr;
         } finally {
           clearInterval(stalled);
+        }
+
+        // The player skipped to offline mode while the model was still loading: free it and stop here
+        if (cancelled()) {
+          try { await engine.unload?.(); } catch (unloadErr) { console.warn('Could not unload the model:', unloadErr); }
+          return;
         }
 
         status.value = 'running';
 
         await runSecretAgentLoop(engine, (step) => trace.value.push(step), props.labKey);
       } catch (err) {
+        if (cancelled()) return; // the player already moved on to offline mode
         console.error('Secret Agent could not start:', err);
         trace.value.push({
           type: 'error',
@@ -190,6 +209,12 @@ export default {
       status.value = 'done';
     };
 
+    // From the loading screen: stop waiting for the model and run the offline check instead
+    const skipToOffline = () => {
+      loadId++;
+      return startOffline();
+    };
+
     const formatArgs = (args) => (args && Object.keys(args).length ? JSON.stringify(args) : '');
 
     // Square thumbnail via Cloudinary delivery; leaves non-Cloudinary URLs alone.
@@ -207,6 +232,7 @@ export default {
       trace,
       start,
       startOffline,
+      skipToOffline,
       formatArgs,
       thumbnail
     };
