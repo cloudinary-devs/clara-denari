@@ -1,5 +1,6 @@
 // i18n translations for the game
 import { secretAgentTranslations } from './secret-agent';
+import { homeTranslations } from './home';
 export interface Translations {
   [key: string]: {
     en: string;
@@ -892,6 +893,8 @@ export const languageNames = {
 
 // The second story (Secret Agent) keeps its strings in secret-agent.ts.
 Object.assign(translations, secretAgentTranslations);
+// The home page and the story picker keep theirs in home.ts.
+Object.assign(translations, homeTranslations);
 
 // Default language
 export const defaultLanguage = 'en';

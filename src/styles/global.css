@@ -2,71 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens from the Lovable "vintage dossier" redesign. This app has no
-   light/dark toggle, so `.dark` is applied unconditionally on <html> in
-   Layout.astro; `:root` stays here (unused by default) so a toggle can be
-   added later without redoing the token system. */
-:root {
+/* Design tokens from the Lovable "vintage dossier" redesign. The app has one theme (the dark
+   dossier palette), so the tokens live on :root. `.dark` is still applied to <html> in Layout.astro
+   and selects the same values, so adding a light theme later means adding a `.light` block. */
+:root, .dark {
   --radius: 1rem;
-  --background: oklch(0.935 0.023 92);
-  --foreground: oklch(0.305 0.016 70);
-  --card: oklch(0.968 0.016 95);
-  --card-foreground: oklch(0.305 0.016 70);
-  --popover: oklch(0.968 0.016 95);
-  --popover-foreground: oklch(0.305 0.016 70);
-  --primary: oklch(0.5 0.12 40);
-  --primary-foreground: oklch(0.968 0.016 95);
-  --secondary: oklch(0.875 0.055 95);
-  --secondary-foreground: oklch(0.305 0.016 70);
-  --muted: oklch(0.905 0.018 90);
-  --muted-foreground: oklch(0.48 0.02 70);
-  --accent: oklch(0.875 0.055 95);
-  --accent-foreground: oklch(0.305 0.016 70);
-  --destructive: oklch(0.5 0.12 40);
-  --destructive-foreground: oklch(0.968 0.016 95);
-  --border: oklch(0.305 0.016 70 / 10%);
-  --input: oklch(0.305 0.016 70 / 12%);
-  --ring: oklch(0.5 0.12 40 / 50%);
-  --manila: oklch(0.875 0.055 95);
-  --manila-deep: oklch(0.8 0.075 90);
-  --brick: oklch(0.5 0.12 40);
-  --brick-deep: oklch(0.43 0.11 40);
-  --sage: oklch(0.635 0.045 165);
-  --sage-deep: oklch(0.525 0.045 165);
-  --mist: oklch(0.905 0.018 90);
-  --cream: oklch(0.968 0.016 95);
-}
-
-.dark {
   --background: oklch(0.2 0.015 70);
   --foreground: oklch(0.935 0.023 92);
   --card: oklch(0.26 0.018 72);
   --card-foreground: oklch(0.935 0.023 92);
   --popover: oklch(0.26 0.018 72);
   --popover-foreground: oklch(0.935 0.023 92);
-  --primary: oklch(0.6 0.12 42);
-  --primary-foreground: oklch(0.97 0.016 95);
+  --primary: oklch(0.7 0.12 42);
+  --primary-foreground: oklch(0.2 0.015 70);
   --secondary: oklch(0.32 0.025 75);
   --secondary-foreground: oklch(0.935 0.023 92);
   --muted: oklch(0.3 0.02 72);
   --muted-foreground: oklch(0.68 0.025 85);
   --accent: oklch(0.32 0.025 75);
   --accent-foreground: oklch(0.935 0.023 92);
+  /* Fills (bg-primary, bg-sage) carry dark ink text and the same colours work as text on the dark
+     surfaces; every pair is at least 4.5:1 (WCAG AA). */
   /* Distinct red hue, not present in the source palette: without it, "destructive"
      inherits the light-mode brick tone and is nearly indistinguishable from --primary. */
-  --destructive: oklch(0.577 0.19 25);
+  --destructive: oklch(0.7 0.17 25);
   --destructive-foreground: oklch(0.97 0.016 95);
   --border: oklch(0.935 0.023 92 / 12%);
   --input: oklch(0.935 0.023 92 / 15%);
-  --ring: oklch(0.6 0.12 42 / 60%);
+  --ring: oklch(0.7 0.12 42 / 60%);
   --manila: oklch(0.36 0.04 80);
   --manila-deep: oklch(0.3 0.035 78);
-  --brick: oklch(0.6 0.12 42);
-  --brick-deep: oklch(0.5 0.11 41);
-  --sage: oklch(0.55 0.04 165);
-  --sage-deep: oklch(0.66 0.045 165);
+  --brick: oklch(0.7 0.12 42);
+  --brick-deep: oklch(0.64 0.12 41);
+  --sage: oklch(0.7 0.05 165);
+  --sage-deep: oklch(0.76 0.05 165);
   --mist: oklch(0.32 0.02 75);
   --cream: oklch(0.26 0.018 72);
+}
+
+/* One keyboard focus ring for the whole app. :focus-visible keeps it off mouse clicks. The older
+   per-component rules below swap the outline for a box-shadow; this puts a solid ring back for keyboards. */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.markdown-body button:focus-visible,
+.markdown-body-button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Respect the system "reduce motion" setting: no transitions, animations or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hover\:-translate-y-1:hover {
+    transform: none;
+  }
 }
 
 /* Tactile clay shadows for the vintage dossier look. */

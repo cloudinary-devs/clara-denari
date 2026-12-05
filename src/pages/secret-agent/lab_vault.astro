@@ -8,7 +8,7 @@ import TaggingLab from '../../components/TaggingLab.vue';
 import EvidenceAction from '../../components/EvidenceAction.vue';
 
 const title = 'Lab 1: Tag the Official Images';
-const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/v1795165542/cd-campaign-2-stache";
+const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/fl_c2pa/f_auto/q_auto/v1795165542/cd-campaign-2-stache";
 ---
 
 <Layout title={title} backdrop={backdrop} fullScreenLayout={true}>
@@ -21,7 +21,7 @@ const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/v1795165
       </h2>
 
       <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
-        <div class="text-foreground text-lg leading-relaxed" style="text-shadow: 0 0 3px rgba(0, 255, 0, 0.5);" data-i18n="sa.lab_vault.intro">
+        <div class="text-foreground text-lg leading-relaxed" data-i18n="sa.lab_vault.intro">
           Spurious images have been uploaded to Maison Vesper's account. "Quickly, Monsieur Lenoir," Clara says, "we need to tell the real ones from the fakes." First, Clara makes sure that the Maison Vesper account can generate a list of the <code>official</code> images, adding <code>Resource list</code> under the <code>Restricted image types</code> in the Console's security settings.
           <br/><br/>
           Then she gets to work to tag the correct files. Clara doesn't tag files by hand. She queues the approved masters and re-files them through an <a href="https://cloudinary.com/documentation/upload_presets" target="_blank" rel="noopener noreferrer" class="font-bold text-primary underline decoration-dotted underline-offset-4 hover:text-sage transition-colors duration-200"><span aria-hidden="true">📖 </span>upload preset <span class="sr-only"> (the manual, opens in a new tab)</span></a> 

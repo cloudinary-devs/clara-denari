@@ -8,7 +8,7 @@ import VaultPane from '../../components/VaultPane.vue';
 import SignatureLab from '../../components/SignatureLab.vue';
 
 const title = 'Lab 3: Secure the URLs';
-const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/v1794480527/crepusculaire-2000";
+const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/fl_c2pa/f_auto/q_auto/v1794480527/crepusculaire-2000";
 ---
 
 <Layout title={title} backdrop={backdrop} fullScreenLayout={true}>
@@ -21,7 +21,7 @@ const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/v1794480
       </h2>
 
       <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
-        <div class="text-foreground text-lg leading-relaxed" style="text-shadow: 0 0 3px rgba(0, 255, 0, 0.5);" data-i18n="sa.lab_url.intro">
+        <div class="text-foreground text-lg leading-relaxed" data-i18n="sa.lab_url.intro">
           The original watch image stands by itself with no overlay. A stranger typed some parameters into its URL, and the cloud built it and cached it for anyone to see.
           Turn on <a href="https://cloudinary.com/documentation/control_access_to_media#strict_transformations" target="_blank" rel="noopener noreferrer" class="font-bold text-primary underline decoration-dotted underline-offset-4 hover:text-sage transition-colors duration-200"><span aria-hidden="true">📖 </span>strict transformations<span class="sr-only"> (the manual, opens in a new tab)</span></a>,
           to make sure only authorized transformations are applied. Monsieur Lenoir is already deleting the images the stranger's URL cached, working away in the background.

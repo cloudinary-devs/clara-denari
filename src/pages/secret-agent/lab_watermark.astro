@@ -9,7 +9,7 @@ import VaultPane from '../../components/VaultPane.vue';
 
 const title = 'Lab 4: Watermark and Version an Image';
 // The official watch image; it is swapped for the watermarked version once the lab is solved.
-const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q_auto,w_800/v1794480527/crepusculaire-2000";
+const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/fl_c2pa/f_auto/q_auto/w_800/v1794480527/crepusculaire-2000";
 ---
 
 <Layout title={title} backdrop={backdrop} fullScreenLayout={true}>
@@ -22,7 +22,7 @@ const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/f_auto,q
       </h2>
 
       <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
-        <div class="text-foreground text-lg leading-relaxed" style="text-shadow: 0 0 3px rgba(0, 255, 0, 0.5);" data-i18n="sa.lab_watermark.intro">
+        <div class="text-foreground text-lg leading-relaxed" data-i18n="sa.lab_watermark.intro">
           The overlay on the official watch image has been removed and the cache cleared, but it seems that more is needed to mark the images as
           official. You can add a watermark to assure the public that what they see is what they will get.<br/><br/>
           Maison Vesper's watermark is already in the cloud. In the Lab, choose the right transformation to lay it

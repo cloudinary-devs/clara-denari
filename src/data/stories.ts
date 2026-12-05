@@ -7,6 +7,8 @@ export interface Story {
   basePath: string;
   entryUrl: string;
   thumbnail: string;
+  /** Describes the thumbnail for screen readers (English; home.ts has the translations). */
+  alt: string;
   /** localStorage key holding the collected-clue map for this story. */
   storageKey: string;
   /** Number of clues/evidence items required to solve the case. */
@@ -20,10 +22,11 @@ export const stories: Story[] = [
     fileNumber: '01',
     title: 'Clara Denari and the Secret Agent: The Case of the Counterfeit Countdown',
     caseTitle: 'The Counterfeit Countdown',
-    tagline: "Midnight is coming for Maison Vesper. But the launch of the new Crepusculaire watch, the most expensive in history, has gone horribly awry. Clara Denari is on the case to track down whoever is sabotaging the moment that might make or break the Maison's reputation. Can you help her find the clues and solve the case before time runs out?",
+    tagline: "Midnight is coming for Maison Vesper. But the launch of the new Crepusculaire watch, the most expensive in history, has gone horribly awry. Clara Denari is on the case to repair the moment that might make or break the Maison's reputation. Can you help her fix the campaign before time runs out?",
     basePath: '/secret-agent',
     entryUrl: '/secret-agent',
-    thumbnail: 'https://res.cloudinary.com/claradenari/image/upload/f_auto,q_auto/clara-denari/cd-watch',
+    thumbnail: 'https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_auto/q_auto/clara-denari/cd-watch',
+    alt: 'Clara Denari, a red-haired detective in a trench coat, studies a wristwatch through a loupe over a jewelry display case.',
     storageKey: 'secret_agent_evidence',
     totalClues: 5
   },
@@ -36,6 +39,7 @@ export const stories: Story[] = [
     basePath: '/',
     entryUrl: '/mysterious-transformations',
     thumbnail: 'https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_auto/q_auto/v1759195611/clara-denari/cd_doorway',
+    alt: 'Clara Denari in a trench coat slips through a half-open wooden door, glancing back with a worried look.',
     storageKey: 'inventory_item',
     totalClues: 5
   },

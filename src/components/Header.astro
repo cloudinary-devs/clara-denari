@@ -1,5 +1,6 @@
 ---
 import Inventory from './Inventory.vue';
+import LanguageSelector from './LanguageSelector.astro';
 import EvidenceLedger from './EvidenceLedger.vue';
 import { translations } from '../i18n/translations';
 import { stories, getStoryForPath } from '../data/stories';
@@ -11,8 +12,9 @@ const currentStory = getStoryForPath(Astro.url.pathname);
   <!-- Top row with logo, story picker, and language selector -->
   <div class="flex flex-wrap items-center justify-between gap-y-2">
     <div class="flex items-center">
-      <a href="/" class="flex items-center">
+      <a href="/" class="flex items-center gap-3">
         <img src="/images/logo.png" alt="Cloudinary Logo" class="h-8 w-auto">
+        <span class="text-foreground font-semibold text-responsive-lg leading-tight" data-i18n="site.name">Clara Denari Mysteries</span>
       </a>
     </div>
 
@@ -21,11 +23,12 @@ const currentStory = getStoryForPath(Astro.url.pathname);
       <div class="relative">
         <button
           id="stories-dropdown-btn"
-          class="flex items-center space-x-2 text-foreground hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-secondary text-responsive-sm"
+          class="flex items-center space-x-2 text-foreground hover:text-primary transition-colors px-3 py-3 min-h-[44px] rounded-lg hover:bg-secondary text-responsive-sm"
           aria-haspopup="true"
           aria-expanded="false"
+          aria-controls="stories-dropdown"
         >
-          <span>📖 More Adventures</span>
+          <span data-i18n="header.more_adventures">📖 More Adventures</span>
           <svg class="w-4 h-4 float-right mt-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
           </svg>
@@ -41,69 +44,15 @@ const currentStory = getStoryForPath(Astro.url.pathname);
                 href={story.entryUrl}
                 class={`block px-4 py-2 rounded transition-colors ${story.id === currentStory.id ? 'bg-secondary' : 'hover:bg-secondary'}`}
               >
-                <div class="text-card-foreground font-semibold text-responsive-sm">{story.title}</div>
-                <div class="text-muted-foreground text-xs mt-1">{story.tagline}</div>
+                <div class="text-card-foreground font-semibold text-responsive-sm" data-i18n={`home.story.${story.id}.title`}>{story.title}</div>
+                <div class="text-muted-foreground text-xs mt-1" data-i18n={`home.story.${story.id}.tagline`}>{story.tagline}</div>
               </a>
             ))}
           </div>
         </div>
       </div>
 
-      <!-- Language Selector Dropdown -->
-      <div class="relative">
-        <button
-          id="language-dropdown-btn"
-          class="flex items-center space-x-2 text-foreground hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-secondary text-responsive-sm"
-          aria-haspopup="true"
-          aria-expanded="false"
-        >
-          <span id="current-lang">English</span>
-          <span id="current-flag">🇺🇸</span>
-          <svg class="w-4 h-4 float-right mt-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-          </svg>
-        </button>
-
-        <div
-          id="language-dropdown"
-          class="chrome-panel-bg clay-deep absolute right-0 mt-2 w-56 max-w-[90vw] border border-border rounded-lg hidden z-50"
-        >
-          <div class="py-2 m-2">
-            <button
-              class="w-full text-left px-4 py-2 text-card-foreground hover:bg-secondary transition-colors flex items-center space-x-3"
-              data-lang="en"
-              data-flag="🇺🇸"
-            >
-              <span>🇺🇸</span>
-              <span>English</span>
-            </button>
-            <button
-              class="w-full text-left px-4 py-2 text-card-foreground hover:bg-secondary transition-colors flex items-center space-x-3"
-              data-lang="fr"
-              data-flag="🇫🇷"
-            >
-              <span>🇫🇷</span>
-              <span>Français</span>
-            </button>
-            <button
-              class="w-full text-left px-4 py-2 text-card-foreground hover:bg-secondary transition-colors flex items-center space-x-3"
-              data-lang="es"
-              data-flag="🇪🇸"
-            >
-              <span>🇪🇸</span>
-              <span>Español</span>
-            </button>
-            <button
-              class="w-full text-left px-4 py-2 text-card-foreground hover:bg-secondary transition-colors flex items-center space-x-3"
-              data-lang="pt-br"
-              data-flag="🇧🇷"
-            >
-              <span>🇧🇷</span>
-              <span>Português (Brasil)</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <LanguageSelector />
     </nav>
   </div>
 
@@ -124,110 +73,20 @@ const currentStory = getStoryForPath(Astro.url.pathname);
 
 <script define:vars={{ translations, currentStoryId: currentStory.id, currentStoryTitle: currentStory.title }}>
 
-  // Language dropdown functionality
+  // The story title follows the chosen language (LanguageSelector announces changes)
   document.addEventListener('DOMContentLoaded', () => {
-    const languageBtn = document.getElementById('language-dropdown-btn');
-    const languageDropdown = document.getElementById('language-dropdown');
-    const currentLang = document.getElementById('current-lang');
+    const gameTitle = document.getElementById('game-title');
+    const titleKey = currentStoryId === 'mysterious-transformations' ? 'game.title' : (currentStoryId === 'counterfeit-countdown' ? 'sa.game.title' : '');
 
-    const currentFlag = document.getElementById('current-flag');
-
-    if (languageBtn && languageDropdown && currentLang && currentFlag) {
-      // Toggle dropdown
-      languageBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isExpanded = languageBtn.getAttribute('aria-expanded') === 'true';
-
-        if (isExpanded) {
-          languageDropdown.classList.add('hidden');
-          languageBtn.setAttribute('aria-expanded', 'false');
-        } else {
-          languageDropdown.classList.remove('hidden');
-          languageBtn.setAttribute('aria-expanded', 'true');
-        }
-      });
-
-      // Handle language selection
-      languageDropdown.addEventListener('click', (e) => {
-        const target = e.target;
-        const langButton = target.closest('button[data-lang]');
-
-        if (langButton) {
-          const lang = langButton.getAttribute('data-lang');
-          const flag = langButton.getAttribute('data-flag');
-
-          if (lang && flag) {
-            // Update current language display
-            const languageNames = {
-              'en': 'English',
-              'fr': 'Français',
-              'es': 'Español',
-              'pt-br': 'Português (Brasil)'
-            };
-            currentLang.textContent = languageNames[lang] || lang;
-            currentFlag.textContent = flag;
-
-            // Store language preference
-            localStorage.setItem('preferred-language', lang);
-
-            // Close dropdown
-            languageDropdown.classList.add('hidden');
-            languageBtn.setAttribute('aria-expanded', 'false');
-
-            // Update game title (only the original story has translated titles so far)
-            const gameTitle = document.getElementById('game-title');
-            if (gameTitle) {
-              const titleKey = currentStoryId === 'mysterious-transformations' ? 'game.title' : (currentStoryId === 'counterfeit-countdown' ? 'sa.game.title' : '');
-              gameTitle.textContent = titleKey
-                ? (translations[titleKey][lang] || translations[titleKey]['en'])
-                : currentStoryTitle;
-            }
-
-            // Trigger language change event
-            window.dispatchEvent(new CustomEvent('language-changed', {
-              detail: { language: lang }
-            }));
-
-          }
-        }
-      });
-
-      // Close dropdown when clicking outside
-      document.addEventListener('click', (e) => {
-        if (!languageBtn.contains(e.target) && !languageDropdown.contains(e.target)) {
-          languageDropdown.classList.add('hidden');
-          languageBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-              // Load saved language preference after a short delay to avoid hydration issues
-        setTimeout(() => {
-          const savedLang = localStorage.getItem('preferred-language');
-          if (savedLang) {
-            const langButton = languageDropdown.querySelector(`button[data-lang="${savedLang}"]`);
-            if (langButton) {
-              const flag = langButton.getAttribute('data-flag');
-              const languageNames = {
-                'en': 'English',
-                'fr': 'Français',
-                'es': 'Español',
-                'pt-br': 'Português (Brasil)'
-              };
-              currentLang.textContent = languageNames[savedLang] || savedLang;
-              currentFlag.textContent = flag;
-
-              // Update game title (only the original story has translated titles so far)
-              const gameTitle = document.getElementById('game-title');
-              if (gameTitle) {
-                const titleKey = currentStoryId === 'mysterious-transformations' ? 'game.title' : (currentStoryId === 'counterfeit-countdown' ? 'sa.game.title' : '');
-                gameTitle.textContent = titleKey
-                  ? (translations[titleKey][savedLang] || translations[titleKey]['en'])
-                  : currentStoryTitle;
-              }
-            }
-          }
-        }, 150);
+    function updateTitle(lang) {
+      if (!gameTitle) return;
+      gameTitle.textContent = titleKey
+        ? (translations[titleKey][lang] || translations[titleKey]['en'])
+        : currentStoryTitle;
     }
+
+    updateTitle(localStorage.getItem('preferred-language') || 'en');
+    window.addEventListener('language-changed', (e) => updateTitle(e.detail?.language || 'en'));
   });
 
   // Story picker dropdown functionality

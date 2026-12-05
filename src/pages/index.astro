@@ -1,28 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
+import C2PAWebComponent from '../components/C2PAWebComponent.vue';
+import LanguageSelector from '../components/LanguageSelector.astro';
 import { stories } from '../data/stories';
+import { translations } from '../i18n/translations';
 
 const title = 'Case Ledger';
+
+// Cloudinary serves the thumbnail at the width asked for instead of the full original.
+// (The C2PA badge still reads the untouched thumbnail URL, so its credentials are unchanged.)
+const sized = (url: string, w: number) => url.replace('/upload/', `/upload/c_limit,w_${w}/`);
+const srcset = (url: string, widths: number[]) => widths.map((w) => `${sized(url, w)} ${w}w`).join(', ');
 ---
 
 <Layout title={title} hideChrome={true}>
   <div class="wrapper min-h-screen flex flex-col font-serif">
     <header class="chrome-panel-bg w-full px-4 sm:px-6 lg:px-8 py-4 border-b border-border">
       <div class="flex flex-wrap items-center justify-between gap-y-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-type text-sm">
-            🔎
-          </div>
-          <div>
-            <div class="text-foreground font-semibold text-responsive-lg leading-tight">Clara Denari</div>
-          </div>
-        </div>
+        <a href="/" class="flex items-center gap-3">
+          <img src="/images/logo.png" alt="Cloudinary" class="h-8 w-auto" />
+          <span class="text-foreground font-semibold text-responsive-lg leading-tight" data-i18n="site.name">Clara Denari Mysteries</span>
+        </a>
 
         <div class="flex items-center gap-2 font-type text-xs uppercase tracking-wide">
-          <span class="text-muted-foreground">Case Dossier</span>
+          <span class="text-muted-foreground" data-i18n="home.header.dossier">Case Dossier</span>
           <span id="stat-solved" class="px-3 py-1 rounded-full bg-secondary text-secondary-foreground">0 solved</span>
           <span id="stat-open" class="px-3 py-1 rounded-full bg-muted text-muted-foreground">2 open</span>
+          <span class="normal-case tracking-normal"><LanguageSelector /></span>
         </div>
       </div>
     </header>
@@ -30,15 +35,28 @@ const title = 'Case Ledger';
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div class="flex items-center gap-4 mb-8">
         <span class="h-px flex-1 bg-border"></span>
-        <span class="font-type text-xs uppercase tracking-widest text-muted-foreground">Current Investigation</span>
+        <span class="font-type text-xs uppercase tracking-widest text-muted-foreground" data-i18n="home.section.current">Current Investigation</span>
         <span class="h-px flex-1 bg-border"></span>
       </div>
 
       <!-- Hero: featured case -->
-      <div id="hero-panel" class="clay-deep rounded-2xl overflow-hidden border border-border grid md:grid-cols-2" style="background: var(--card);">
-        <div class="aspect-square md:aspect-auto">
-          <img id="hero-image" src={stories[0].thumbnail} alt="" class="w-full h-full object-cover" />
-        </div>
+      <div id="hero-panel" class="clay-deep rounded-2xl border border-border grid md:grid-cols-2" style="background: var(--card);">
+        {stories.map((story, i) => (
+          <div class="hero-media relative aspect-square md:aspect-auto" data-story-id={story.id} hidden={i !== 0}>
+            <img
+              src={sized(story.thumbnail, 800)}
+              srcset={srcset(story.thumbnail, [480, 800, 1200])}
+              sizes="(min-width: 768px) 40vw, 100vw"
+              alt={story.alt}
+              data-alt-key={`home.story.${story.id}.alt`}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : undefined}
+              decoding="async"
+              class="w-full h-full object-cover rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none"
+            />
+            <C2PAWebComponent imageSrc={story.thumbnail} position="top-left" size="medium" client:visible />
+          </div>
+        ))}
         <div class="p-6 sm:p-8 flex flex-col justify-center">
           <div class="text-muted-foreground font-type text-xs uppercase tracking-wide mb-2" id="hero-file-label">Case No. 01</div>
           <h1 id="hero-title" class="text-responsive-2xl md:text-responsive-3xl font-bold text-foreground mb-3">
@@ -60,40 +78,51 @@ const title = 'Case Ledger';
 
       <div class="flex items-center gap-4 my-10">
         <span class="h-px flex-1 bg-border"></span>
-        <span class="font-type text-xs uppercase tracking-widest text-muted-foreground">Case Ledger</span>
+        <span class="font-type text-xs uppercase tracking-widest text-muted-foreground" data-i18n="home.section.ledger">Case Ledger</span>
         <span class="h-px flex-1 bg-border"></span>
       </div>
 
       <!-- Case grid -->
       <div class="grid sm:grid-cols-2 gap-6">
         {stories.map((story) => (
-          <a
-            href={story.entryUrl}
-            class="case-card clay rounded-2xl border border-border overflow-hidden block hover:-translate-y-1 transition-transform"
+          <div
+            class="case-card clay rounded-2xl border border-border block hover:-translate-y-1 transition-transform"
             style="background: var(--card);"
             data-story-id={story.id}
             data-storage-key={story.storageKey}
             data-total-clues={story.totalClues}
             data-entry-url={story.entryUrl}
           >
-            <div class="aspect-[16/9]">
-              <img src={story.thumbnail} alt="" class="w-full h-full object-cover" />
+            <div class="c2pa-slot relative aspect-[16/9]">
+              <a href={story.entryUrl} class="block w-full h-full" tabindex="-1" aria-hidden="true">
+                <img
+                  src={sized(story.thumbnail, 640)}
+                  srcset={srcset(story.thumbnail, [400, 640, 960])}
+                  sizes="(min-width: 640px) 45vw, 100vw"
+                  alt={story.alt}
+                  data-alt-key={`home.story.${story.id}.alt`}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover rounded-t-2xl"
+                />
+              </a>
+              <C2PAWebComponent imageSrc={story.thumbnail} position="top-left" size="medium" client:visible />
             </div>
-            <div class="p-5">
+            <a href={story.entryUrl} class="block p-5">
               <div class="flex items-center justify-between mb-2">
-                <span class="font-type text-xs uppercase tracking-wide text-muted-foreground">File {story.fileNumber}</span>
+                <span class="card-file font-type text-xs uppercase tracking-wide text-muted-foreground">File {story.fileNumber}</span>
                 <span class="case-status font-type text-xs uppercase tracking-wide px-2 py-1 rounded-full bg-muted text-muted-foreground">Not started</span>
               </div>
-              <h3 class="text-foreground font-bold text-responsive-lg mb-1">{story.caseTitle}</h3>
-              <p class="text-muted-foreground text-sm mb-3">{story.tagline}</p>
+              <h2 class="card-title text-foreground font-bold text-responsive-lg mb-1">{story.caseTitle}</h2>
+              <p class="card-tagline text-muted-foreground text-sm mb-3">{story.tagline}</p>
               <div class="flex items-center gap-1">
                 {Array.from({ length: story.totalClues }).map((_, i) => (
                   <span class="clue-dot w-2 h-2 rounded-full bg-muted" data-dot-index={i}></span>
                 ))}
                 <span class="case-progress-text ml-2 font-type text-xs text-muted-foreground">0/{story.totalClues}</span>
               </div>
-            </div>
-          </a>
+            </a>
+          </div>
         ))}
       </div>
     </main>
@@ -102,8 +131,17 @@ const title = 'Case Ledger';
   </div>
 </Layout>
 
-<script define:vars={{ stories }}>
+<script define:vars={{ stories, translations }}>
   document.addEventListener('DOMContentLoaded', () => {
+    const lang = () => localStorage.getItem('preferred-language') || 'en';
+
+    // Look a string up in the current language (English when it has no translation), filling {placeholders}
+    function tr(key, vars = {}) {
+      const entry = translations[key];
+      const text = (entry && (entry[lang()] || entry.en)) || key;
+      return text.replace(/\{(\w+)\}/g, (_, name) => (name in vars ? vars[name] : `{${name}}`));
+    }
+
     function getClueCount(storageKey) {
       try {
         const map = JSON.parse(localStorage.getItem(storageKey) || '{}');
@@ -115,88 +153,85 @@ const title = 'Case Ledger';
 
     function getStatus(count, total) {
       if (count >= total) return 'solved';
-      if (count > 0) return 'in-progress';
-      return 'not-started';
+      if (count > 0) return 'in_progress';
+      return 'not_started';
     }
-
-    const statusLabels = {
-      solved: 'Solved',
-      'in-progress': 'In progress',
-      'not-started': 'Not started',
-    };
 
     const progress = stories.map((story) => {
       const count = getClueCount(story.storageKey);
       return { story, count, status: getStatus(count, story.totalClues) };
     });
 
-    // Update each case card
-    document.querySelectorAll('.case-card').forEach((card) => {
-      const storyId = card.getAttribute('data-story-id');
-      const entry = progress.find((p) => p.story.id === storyId);
-      if (!entry) return;
-
-      const statusEl = card.querySelector('.case-status');
-      if (statusEl) {
-        statusEl.textContent = statusLabels[entry.status];
-        statusEl.classList.remove('bg-muted', 'text-muted-foreground', 'bg-sage', 'bg-primary');
-        if (entry.status === 'solved') {
-          statusEl.classList.add('bg-sage', 'text-primary-foreground');
-        } else if (entry.status === 'in-progress') {
-          statusEl.classList.add('bg-primary', 'text-primary-foreground');
-        } else {
-          statusEl.classList.add('bg-muted', 'text-muted-foreground');
-        }
-      }
-
-      const dots = card.querySelectorAll('.clue-dot');
-      dots.forEach((dot, i) => {
-        if (i < entry.count) {
-          dot.classList.remove('bg-muted');
-          dot.classList.add('bg-primary');
-        }
-      });
-
-      const progressText = card.querySelector('.case-progress-text');
-      if (progressText) {
-        progressText.textContent = `${entry.count}/${entry.story.totalClues}`;
-      }
-    });
-
-    // Update header stat badges
-    const solvedCount = progress.filter((p) => p.status === 'solved').length;
-    const openCount = progress.length - solvedCount;
-    const statSolved = document.getElementById('stat-solved');
-    const statOpen = document.getElementById('stat-open');
-    if (statSolved) statSolved.textContent = `${solvedCount} solved`;
-    if (statOpen) statOpen.textContent = `${openCount} open`;
-
     // Pick the featured case for the hero: prefer in-progress, then not-started, then solved
-    const priority = { 'in-progress': 0, 'not-started': 1, solved: 2 };
+    const priority = { in_progress: 0, not_started: 1, solved: 2 };
     const featured = [...progress].sort((a, b) => priority[a.status] - priority[b.status])[0];
 
-    if (featured) {
-      const { story, count, status } = featured;
-      const fileLabel = document.getElementById('hero-file-label');
-      const heroTitle = document.getElementById('hero-title');
-      const heroSynopsis = document.getElementById('hero-synopsis');
-      const heroImage = document.getElementById('hero-image');
-      const heroProgressText = document.getElementById('hero-progress-text');
-      const heroCta = document.getElementById('hero-cta');
+    // Everything on the page that has to follow the language or the player's progress
+    function render() {
+      document.title = tr('home.section.ledger');
+      document.querySelectorAll('img[data-alt-key]').forEach((img) => {
+        img.alt = tr(img.getAttribute('data-alt-key'));
+      });
 
-      if (fileLabel) fileLabel.textContent = `Case No. ${story.fileNumber}`;
-      if (heroTitle) heroTitle.textContent = story.caseTitle;
-      if (heroSynopsis) heroSynopsis.textContent = story.tagline;
-      if (heroImage) heroImage.src = story.thumbnail;
-      if (heroProgressText) heroProgressText.textContent = `${count} of ${story.totalClues} clues`;
-      if (heroCta) {
-        heroCta.href = story.entryUrl;
-        heroCta.textContent = status === 'not-started'
-          ? 'Begin investigation →'
-          : status === 'solved'
-            ? 'Review case →'
-            : 'Continue investigation →';
+      document.querySelectorAll('.case-card').forEach((card) => {
+        const entry = progress.find((p) => p.story.id === card.getAttribute('data-story-id'));
+        if (!entry) return;
+        const { story, count, status } = entry;
+        const set = (selector, text) => {
+          const el = card.querySelector(selector);
+          if (el) el.textContent = text;
+        };
+
+        set('.card-file', tr('home.file', { n: story.fileNumber }));
+        set('.card-title', tr(`home.story.${story.id}.caseTitle`));
+        set('.card-tagline', tr(`home.story.${story.id}.tagline`));
+        set('.case-progress-text', `${count}/${story.totalClues}`);
+
+        const statusEl = card.querySelector('.case-status');
+        if (statusEl) {
+          statusEl.textContent = tr(`home.status.${status}`);
+          statusEl.classList.remove('bg-muted', 'text-muted-foreground', 'bg-sage', 'bg-primary', 'text-primary-foreground');
+          if (status === 'solved') statusEl.classList.add('bg-sage', 'text-primary-foreground');
+          else if (status === 'in_progress') statusEl.classList.add('bg-primary', 'text-primary-foreground');
+          else statusEl.classList.add('bg-muted', 'text-muted-foreground');
+        }
+
+        card.querySelectorAll('.clue-dot').forEach((dot, i) => {
+          dot.classList.toggle('bg-primary', i < count);
+          dot.classList.toggle('bg-muted', i >= count);
+        });
+      });
+
+      // Header stat badges
+      const solvedCount = progress.filter((p) => p.status === 'solved').length;
+      const statSolved = document.getElementById('stat-solved');
+      const statOpen = document.getElementById('stat-open');
+      if (statSolved) statSolved.textContent = tr('home.stat.solved', { n: solvedCount });
+      if (statOpen) statOpen.textContent = tr('home.stat.open', { n: progress.length - solvedCount });
+
+      // Hero panel
+      if (featured) {
+        const { story, count, status } = featured;
+        const setText = (id, text) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = text;
+        };
+        setText('hero-file-label', tr('home.case_no', { n: story.fileNumber }));
+        setText('hero-title', tr(`home.story.${story.id}.caseTitle`));
+        setText('hero-synopsis', tr(`home.story.${story.id}.tagline`));
+        setText('hero-progress-text', tr('home.clues', { count, total: story.totalClues }));
+        document.querySelectorAll('.hero-media').forEach((el) => {
+          el.hidden = el.getAttribute('data-story-id') !== story.id;
+        });
+        const heroCta = document.getElementById('hero-cta');
+        if (heroCta) {
+          heroCta.href = story.entryUrl;
+          heroCta.textContent = tr(status === 'not_started' ? 'home.cta.begin' : status === 'solved' ? 'home.cta.review' : 'home.cta.continue');
+        }
       }
     }
+
+    render();
+    window.addEventListener('language-changed', render);
   });
 </script>

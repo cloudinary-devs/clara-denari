@@ -23,7 +23,7 @@ const { text, translationKey, speed = 50, delay = 0, class: className = "" } = A
 
   .typewriter-cursor {
     animation: blink 1s infinite;
-    color: #6b7280;
+    color: var(--muted-foreground);
   }
 
   @keyframes blink {
@@ -120,9 +120,22 @@ const { text, translationKey, speed = 50, delay = 0, class: className = "" } = A
       const translatedText = this.getTranslatedText();
       this.processedText = this.parseTextWithBreaks(translatedText);
       
+      // With "reduce motion" on, show the whole text at once instead of typing it out
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.showAll();
+        return;
+      }
+
       setTimeout(() => {
         this.type();
       }, this.delay);
+    }
+
+    showAll() {
+      for (const item of this.processedText) {
+        this.textElement.appendChild(item.type === 'break' ? document.createElement('br') : document.createTextNode(item.content));
+      }
+      this.element.querySelector('.typewriter-cursor')?.remove();
     }
 
     type() {

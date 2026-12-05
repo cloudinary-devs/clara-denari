@@ -86,7 +86,7 @@ const createPopover = () => {
         // Get the signer name from signature_info.common_name
         const signerName = manifestStore.value.activeManifest?.signatureInfo?.common_name || 
                           manifestStore.value.activeManifest?.signatureInfo?.issuer ||
-                          'Unknown';
+                          'Cloudinary';
         
         // Create a producer object with the signer information
         const producer = {
@@ -182,11 +182,8 @@ const verifyImage = async () => {
       return
     }
     
-    // Create C2PA instance
-    const c2pa = await createC2pa({
-      wasmSrc: 'https://cdn.jsdelivr.net/npm/c2pa@0.30.15/dist/assets/wasm/toolkit_bg.wasm',
-      workerSrc: 'https://cdn.jsdelivr.net/npm/c2pa@0.30.15/dist/c2pa.worker.min.js'
-    })
+    // One C2PA instance (WASM + worker) is shared by every badge on the page
+    const c2pa = await getSharedC2pa(createC2pa)
     
     // Read the manifest from the image
     const result = await c2pa.read(props.imageSrc)
@@ -252,6 +249,23 @@ onUnmounted(() => {
 })
 </script>
 
+<script>
+// Module-level, so all badges on a page reuse one WASM download and one worker.
+let sharedC2pa = null
+const getSharedC2pa = (createC2pa) => {
+  if (!sharedC2pa) {
+    sharedC2pa = createC2pa({
+      wasmSrc: 'https://cdn.jsdelivr.net/npm/c2pa@0.30.15/dist/assets/wasm/toolkit_bg.wasm',
+      workerSrc: 'https://cdn.jsdelivr.net/npm/c2pa@0.30.15/dist/c2pa.worker.min.js'
+    }).catch((error) => {
+      sharedC2pa = null
+      throw error
+    })
+  }
+  return sharedC2pa
+}
+</script>
+
 <style scoped>
 .c2pa-web-component {
   position: absolute;
@@ -276,6 +290,11 @@ onUnmounted(() => {
 .c2pa-web-component :deep(cai-indicator),
 .c2pa-web-component :deep(cai-manifest-summary-v2) {
   pointer-events: auto !important;
+}
+
+/* The icon stays 32px, but the tap area is padded out to 44px (WCAG 2.5.8) */
+.c2pa-web-component :deep(cai-indicator) {
+  padding: 6px;
 }
 
 /* C2PA indicator styling */

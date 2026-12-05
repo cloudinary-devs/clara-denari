@@ -6,7 +6,7 @@ import NotificationPanel from '../../components/NotificationPanel.astro';
 import FetchDomainsLab from '../../components/FetchDomainsLab.vue';
 
 const title = 'Lab 2: Close the Vault';
-const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/v1795166095/cd-campaign-2-glasses";
+const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/fl_c2pa/f_auto/q_auto/v1795166095/cd-campaign-2-glasses";
 ---
 
 <Layout title={title} backdrop={backdrop} fullScreenLayout={true}>
@@ -19,7 +19,7 @@ const backdrop = "https://res.cloudinary.com/maison-vesper/image/upload/v1795166
       </h2>
 
       <div class="bg-black bg-opacity-50 border-2 border-border rounded-lg p-6 mb-6">
-        <div class="text-foreground text-lg leading-relaxed" style="text-shadow: 0 0 3px rgba(0, 255, 0, 0.5);" data-i18n="sa.lab_close.intro">
+        <div class="text-foreground text-lg leading-relaxed" data-i18n="sa.lab_close.intro">
           Someone has been able to upload images to Maison Vesper's account by abusing an <a href="https://cloudinary.com/documentation/fetch_remote_images" target="_blank" rel="noopener noreferrer" class="font-bold text-primary underline decoration-dotted underline-offset-4 hover:text-sage transition-colors duration-200"><span aria-hidden="true">📖 </span>open fetch <span class="sr-only"> (the manual, opens in a new tab)</span></a>
            policy. Clara needs to lock down the account so that only Maison Vesper can fetch images from its own website.
           Allow fetching only from <strong>maisonvesper.com</strong>, then delete the remaining fake images.

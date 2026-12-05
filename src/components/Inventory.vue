@@ -194,7 +194,7 @@ export default {
   margin: 0 !important;
   min-width: auto !important;
   min-height: auto !important;
-  color: #0D9AFF;
+  color: var(--primary);
   transition: opacity 0.2s, color 0.2s;
   cursor: pointer;
   vertical-align: top;
@@ -203,7 +203,7 @@ export default {
 
 .download-btn:hover {
   opacity: 1;
-  color: rgb(209, 213, 219); /* gray-300 */
+  color: var(--foreground);
   background: none !important;
   border: none !important;
 }

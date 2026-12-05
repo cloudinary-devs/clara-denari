@@ -26,19 +26,18 @@ const { id = "notification-panel", class: className = "" } = Astro.props;
 <style>
   /* Style links in notification panel */
   #notification-message a {
-    color: #3b82f6;
+    color: var(--primary);
     text-decoration: underline;
     font-weight: bold;
     transition: color 0.2s ease;
   }
   
   #notification-message a:hover {
-    color: #60a5fa;
-    text-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+    color: var(--foreground);
   }
   
   #notification-message a:visited {
-    color: #8b5cf6;
+    color: var(--sage-deep);
   }
 </style>
 
