@@ -17,7 +17,7 @@ import { translations } from '../i18n/translations.js';
 
     function getTranslation(key) {
       const currentLang = getCurrentLanguage();
-      const fallbackLang = currentLang === 'pt-br' ? 'en' : currentLang;
+      const fallbackLang = currentLang;
       const result = translations[key]?.[fallbackLang] || translations[key]?.en || key;
       return result;
     }

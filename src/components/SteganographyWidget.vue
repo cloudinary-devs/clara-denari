@@ -133,7 +133,7 @@ const getCurrentLanguage = () => {
 const getTranslation = (key) => {
   const lang = getCurrentLanguage()
   // Portuguese fallback to English for poor translations
-  const fallbackLang = lang === 'pt-br' ? 'en' : lang
+  const fallbackLang = lang
   return translations[key]?.[fallbackLang] || translations[key]?.en || key
 }
 

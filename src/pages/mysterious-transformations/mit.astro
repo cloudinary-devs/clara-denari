@@ -63,7 +63,7 @@ const backdrop = "https://res.cloudinary.com/claradenari/image/upload/fl_c2pa/f_
       const titleElement = document.getElementById('page-title');
       if (titleElement) {
         const currentLang = localStorage.getItem('preferred-language') || 'en';
-        const fallbackLang = currentLang === 'pt-br' ? 'en' : currentLang;
+        const fallbackLang = currentLang;
         const translation = translations['page.mit'];
         const text = translation[fallbackLang] || translation['en'] || 'The Dome';
         titleElement.textContent = text;

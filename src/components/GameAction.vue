@@ -58,7 +58,7 @@ export default {
     // Get current language
     const getCurrentLanguage = () => {
       const currentLang = localStorage.getItem('preferred-language') || 'en';
-      return currentLang === 'pt-br' ? 'en' : currentLang; // Fallback to English for Portuguese
+      return currentLang;
     };
 
     // Get translated text for item
