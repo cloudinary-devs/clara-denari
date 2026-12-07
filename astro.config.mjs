@@ -14,7 +14,7 @@ export default defineConfig({
     // Vite doesn't re-optimize mid-session and invalidate the URL the open page uses.
     optimizeDeps: { include: ['@mlc-ai/web-llm'] }
   },
-  site: 'https://github.com/cloudinary-devs/clara-denari',
+  site: 'https://claradenari.com',
   title: 'Clara Denari Adventures',
   description: 'Clara Denari Adventures by Cloudinary'
 }); 

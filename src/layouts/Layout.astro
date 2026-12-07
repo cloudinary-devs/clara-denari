@@ -12,21 +12,56 @@ export interface Props {
   backdrop?: string;
   fullScreenLayout?: boolean;
   hideChrome?: boolean;
+  description?: string;
 }
 
-const { title, backdrop, fullScreenLayout = false, hideChrome = false } = Astro.props;
+const { title, backdrop, fullScreenLayout = false, hideChrome = false, description } = Astro.props;
+
+// Page descriptions for search results and link previews (English; the page text itself is translated in the browser).
+const DESCRIPTIONS: Record<string, string> = {
+  '/': 'Clara Denari Mysteries: interactive detective stories that teach Cloudinary and content provenance by making you do the real technique, from tagging and signed URLs to watermarks and C2PA credentials.',
+  '/secret-agent/': 'The Case of the Counterfeit Countdown: fakes have replaced the launch images of a luxury watch. Help Clara Denari and her Secret Agent tell real from fake with Cloudinary.',
+  '/secret-agent/watch/': 'The launch brief: the approved images of the Crepusculaire 2000 and the doctored fakes found on the dark web.',
+  '/secret-agent/lab_vault/': 'Lab 1: tag the official images with an upload preset and have the Secret Agent find them in the account.',
+  '/secret-agent/lab_close/': 'Lab 2: lock down open fetch so only the brand\'s own domain can pull images into the account.',
+  '/secret-agent/lab_url/': 'Lab 3: turn on strict transformations and sign a delivery URL so strangers cannot alter your images.',
+  '/secret-agent/lab_watermark/': 'Lab 4: lay a versioned watermark over the official image to show it is the real thing.',
+  '/secret-agent/lab_video/': 'Lab 5: trim a stray cover frame off the launch film with a video transformation.'
+};
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const metaDescription = description || DESCRIPTIONS[path] || 'Clara Denari Adventures by Cloudinary: learn image and video transformations hands-on through a detective story.';
+const fullTitle = `Clara Denari Adventures - a Cloudinary Mystery - ${title}`;
+
+// Social preview image: a 1200x630 JPEG crop of the page's backdrop, or the launch watch image by default.
+const DEFAULT_OG = 'https://res.cloudinary.com/claradenari/image/upload/clara-denari/cd-watch';
+const ogSource = backdrop && backdrop.includes('res.cloudinary.com') && backdrop.includes('/image/upload/') ? backdrop : DEFAULT_OG;
+const ogImage = ogSource
+  .replace(/\/(fl_c2pa|f_auto|q_auto)(?=\/)/g, '')
+  .replace('/image/upload/', '/image/upload/c_fill,g_auto,w_1200,h_630,f_jpg,q_auto/');
+const canonical = new URL(path, Astro.site ?? Astro.url).href;
 ---
 
 <!DOCTYPE html>
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Clara Denari Adventures by Cloudinary - Learn about image transformations hands-on.">
+    <meta name="description" content={metaDescription}>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clara Denari Adventures" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Special+Elite&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <title>Clara Denari Adventures - a Cloudinary Mystery - {title}</title>
+    <title>{fullTitle}</title>
     
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y7S9N6GLK2"></script>
